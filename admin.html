@@ -53,7 +53,7 @@ dialog input,dialog select{width:100%;padding:11px 12px;margin-bottom:8px;border
 <body>
 <div id="gate" class="center"><h2>لوحة إدارة الصحة والسلامة</h2><p>الدخول لحساب المسؤول فقط</p><button class="btn" id="gbtn">الدخول بحساب Google</button><p id="gmsg" style="margin-top:14px;color:#650101"></p></div>
 <div id="app" style="display:none">
-<header><h1>لوحة الإدارة</h1><div><span id="me" style="font-size:12px;margin-left:8px"></span><button class="btn light sm" id="out">خروج</button></div></header>
+<header><h1>لوحة الإدارة</h1><div><button class="btn light sm" id="adm" style="display:none;margin-left:6px">المشرفين</button><span id="me" style="font-size:12px;margin-left:8px"></span><button class="btn light sm" id="out">خروج</button></div></header>
 <div class="wrap">
 <div class="count"><div>عدد المستخدمين<small id="sub"></small></div><b id="s1">0</b></div>
 <input id="q" placeholder="🔍 ابحث بالاسم أو البريد...">
@@ -61,7 +61,11 @@ dialog input,dialog select{width:100%;padding:11px 12px;margin-bottom:8px;border
 </div>
 <button class="btn fab" id="add">+ إضافة مستخدم</button>
 </div>
-<div id="view"><div class="wrap"><button class="back" id="back">→ رجوع</button><div id="vbody"></div></div></div>
+<div id="aview" style="display:none;position:fixed;inset:0;background:#faf6f6;z-index:8;overflow:auto"><div class="wrap"><button class="back" id="aback"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-left:4px"><polyline points="9 6 15 12 9 18"/></svg>رجوع</button>
+<div class="box"><h3>المشرفين</h3><p style="font-size:13px;color:#666;padding-bottom:8px">حسابات Google المسموح لها بدخول لوحة الإدارة. أنت المالك ولا يمكن حذفك.</p>
+<div class="row2" style="grid-template-columns:1fr auto;padding-bottom:10px"><input id="aem" type="email" dir="ltr" placeholder="example@gmail.com" style="padding:11px 12px;border:1px solid #d9c4c4;border-radius:10px;font-family:inherit;font-size:15px"><button class="btn" id="aadd">إضافة</button></div>
+<div id="alist"></div></div></div></div>
+<div id="view"><div class="wrap"><button class="back" id="back"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-left:4px"><polyline points="9 6 15 12 9 18"/></svg>رجوع</button><div id="vbody"></div></div></div>
 <dialog id="dlg"><h3>إضافة مستخدم</h3>
 <div class="row2"><input id="f1" placeholder="الاسم الأول"><input id="f2" placeholder="اسم العائلة"></div>
 <input id="f3" type="email" placeholder="البريد الإلكتروني" dir="ltr"><input id="f4" type="text" placeholder="كلمة المرور (8 أحرف على الأقل)" dir="ltr">
@@ -98,6 +102,13 @@ function show(id){var u=DATA.filter(function(x){return x.id===id})[0];if(!u){CUR
  '<div class="dz"><button class="btn" id="delu">حذف المستخدم</button></div>';
  $("view").style.display="block";$("view").scrollTop=0;
  $("delu").onclick=function(){if(confirm("متأكد إنك عايز تحذف "+nm(u)+" وكل بياناته؟ مش هتقدر تتراجع.")){sb.rpc("fa_admin_delete_user",{uid:u.id}).then(function(r){if(r.error)toast("فشل الحذف");else{toast("تم الحذف");CUR=null;$("view").style.display="none";load()}})}}}
+
+function loadAdmins(){sb.rpc("fa_admin_list_admins").then(function(r){if(r.error){toast("تعذر تحميل المشرفين");return}
+ $("alist").innerHTML='<div class="kv"><b dir="ltr">'+ADMIN+'</b><span>المالك</span></div>'+(r.data||[]).map(function(a){return '<div class="kv"><b dir="ltr">'+esc(a.email)+'</b><button class="btn sm light" data-r="'+esc(a.email)+'">إزالة</button></div>'}).join("")})}
+$("adm").onclick=function(){$("aview").style.display="block";loadAdmins()};
+$("aback").onclick=function(){$("aview").style.display="none"};
+$("aadd").onclick=function(){var e=$("aem").value.trim();if(!e){return}sb.rpc("fa_admin_add_admin",{p_email:e}).then(function(r){if(r.error)toast("اكتب بريد صحيح");else{$("aem").value="";toast("تمت إضافة المشرف");loadAdmins()}})};
+$("alist").onclick=function(e){var m=e.target.getAttribute("data-r");if(m&&confirm("إزالة "+m+" من المشرفين؟")){sb.rpc("fa_admin_remove_admin",{p_email:m}).then(function(r){if(r.error)toast("فشلت الإزالة");else{toast("تمت الإزالة");loadAdmins()}})}};
 $("q").oninput=render;
 $("list").onclick=function(e){var c=e.target.closest(".user");if(c)show(c.getAttribute("data-i"))};
 $("back").onclick=function(){CUR=null;$("view").style.display="none"};
@@ -105,7 +116,9 @@ $("add").onclick=function(){$("dlg").showModal()};$("cancel").onclick=function()
 $("save").onclick=function(){var em=$("f3").value.trim(),pw=$("f4").value;if(!em||pw.length<8){toast("اكتب البريد وكلمة مرور 8 أحرف على الأقل");return}
  sb.rpc("fa_admin_add_user",{p_email:em,p_password:pw,p_first:$("f1").value||null,p_last:$("f2").value||null,p_age:$("f5").value?parseInt($("f5").value,10):null,p_gender:$("f6").value||null,p_gov:$("f7").value||null,p_blood:$("f8").value||null}).then(function(r){if(r.error)toast("فشلت الإضافة (ممكن البريد مستخدم)");else{toast("تمت الإضافة");$("dlg").close();["f1","f2","f3","f4","f5","f6","f7","f8"].forEach(function(k){$(k).value=""});load()}})};
 sb.auth.getSession().then(function(r){var s=r.data.session;if(!s)return;
- if((s.user.email||"").toLowerCase()!==ADMIN){$("gmsg").textContent="هذا الحساب ("+s.user.email+") غير مصرح له.";sb.auth.signOut();return}
- $("gate").style.display="none";$("app").style.display="block";$("me").textContent=s.user.email;load()});
+ sb.rpc("fa_admin_users").then(function(x){
+  if(x.error){$("gmsg").textContent="هذا الحساب ("+s.user.email+") غير مصرح له.";return}
+  DATA=x.data||[];$("gate").style.display="none";$("app").style.display="block";$("me").textContent=s.user.email;render();
+  sb.rpc("fa_is_owner").then(function(o){if(o.data===true)$("adm").style.display="inline-block"})})});
 </script>
 </body></html>
