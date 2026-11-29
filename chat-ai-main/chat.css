@@ -301,13 +301,27 @@ input:focus {
 .message{margin:8px 0;padding:10px 14px;border-radius:14px;line-height:1.8;font-size:15px;max-width:92%}
 .message.user{background:#f3e3e3;margin-left:auto;margin-right:0;width:fit-content}
 .message.ai{background:#f6f6f6;border:1px solid #eee}
-.message.urgent{background:#fde8e8;border-color:#f3b6b6}
+.message.urgent{background:#fff;border-color:#f3b6b6}
 .message ol{margin:6px 22px 6px 0;padding:0}
-.message .alert{font-weight:800;color:#a30d18;margin-bottom:6px}
+.message .alert{font-weight:800;color:#650101;margin-bottom:6px}
 .message .note{font-size:12px;color:#777;margin-top:8px}
-.message .call-link,.call-top{display:inline-block;margin-top:8px;background:#c0121f;color:#fff!important;text-decoration:none;padding:7px 16px;border-radius:30px;font-weight:700}
+.message .call-link,.call-top{display:inline-block;margin-top:8px;background:#650101;color:#fff!important;text-decoration:none;padding:7px 16px;border-radius:30px;font-weight:700}
 .typing{opacity:.6}
 .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0 6px}
 .chips button{border:1px solid #650101;background:#fff;color:#650101;padding:5px 14px;border-radius:30px;font:600 14px 'Cairo',sans-serif;cursor:pointer}
 .chips button:hover{background:#650101;color:#fff}
 .disclaimer{font-size:13px;color:#666;margin:6px 0 10px}
+
+/* header identical to the original page */
+.top img{width:120px;height:auto;border-radius:5px}
+.top span{display:flex;align-items:center;gap:5px;color:#fff}
+.top span img{width:50px;border-radius:0}
+@media (max-width:768px){.top img{width:90px}.top span img{width:44px}}
+@media (max-width:480px){.top img{width:80px}.top span img{width:40px}}
+/* send button fully inside the input (RTL: at the left end) */
+#input2{position:relative;align-items:center}
+#input2 input{padding-left:58px}
+#input2 .send-icon{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:17px;line-height:1}
+@media (max-width:480px){#input2 .send-icon{left:6px;width:34px;height:34px;font-size:15px}#input2 input{padding-left:50px}}
+.chips{padding:0 6px}
+@media (max-width:480px){.card{box-sizing:border-box;width:calc(100% - 24px);margin-left:auto;margin-right:auto}}
