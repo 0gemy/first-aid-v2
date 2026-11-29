@@ -537,3 +537,13 @@ select option{
         max-width: 520px;
     }
 }
+
+.switch-auth{text-align:center;color:#fff;font-size:15px;margin:14px 0 0;font-family:'Cairo',sans-serif}
+.switch-auth a{color:#fff;font-weight:800;text-decoration:underline}
+.switch-auth a:hover{opacity:.85}
+@media (max-width:768px){
+html,body{overflow-x:hidden;max-width:100%}
+.signup-page .row{margin:0;width:100%;max-width:100%}
+.signup-page .row>*{max-width:100%;padding-left:0;padding-right:0}
+.signup-form-col{box-sizing:border-box}
+}
