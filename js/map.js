@@ -31,18 +31,45 @@
         });
       });
     }
+    function toItems(els, lat, lon) {
+      return els.map(function (e) {
+        var la = e.lat || (e.center && e.center.lat), lo = e.lon || (e.center && e.center.lon);
+        if (la == null) return null;
+        var t = e.tags || {};
+        return { lat: la, lon: lo, name: t["name:ar"] || t.name || "مستشفى", dist: hav(lat, lon, la, lo) };
+      }).filter(Boolean).sort(function (a, b) { return a.dist - b.dist; });
+    }
+    function photon(lat, lon) {
+      /* second free source (OpenStreetMap data via Photon), used in parallel with Overpass */
+      var u = "https://photon.komoot.io/api/?q=" + encodeURIComponent("مستشفى") + "&lat=" + lat + "&lon=" + lon + "&limit=25&osm_tag=amenity:hospital";
+      return fetch(u).then(function (r) { if (!r.ok) throw new Error("photon"); return r.json(); }).then(function (d) {
+        return (d.features || []).map(function (f) {
+          var c = f.geometry && f.geometry.coordinates, pr = f.properties || {};
+          if (!c) return null;
+          return { lat: c[1], lon: c[0], name: pr.name || "مستشفى", dist: hav(lat, lon, c[1], c[0]) };
+        }).filter(Boolean).sort(function (a, b) { return a.dist - b.dist; });
+      });
+    }
+    function firstNonEmpty(ps) {
+      return new Promise(function (resolve) {
+        var left = ps.length, done = false;
+        ps.forEach(function (p) {
+          p.then(function (v) { if (!done && v && v.length) { done = true; resolve(v); } }).catch(function () {})
+            .then(function () { if (--left === 0 && !done) resolve([]); });
+        });
+      });
+    }
     function search(lat, lon) {
       var radii = [3000, 7000, 15000, 30000], k = 0;
+      var ph = photon(lat, lon).catch(function () { return []; });
       function step() {
-        status("🔍 جاري البحث في نطاق " + radii[k] / 1000 + " كم…", "loading");
+        status("🔍 جاري البحث عن أقرب مستشفى…", "loading");
         var q = '[out:json][timeout:15];nwr["amenity"="hospital"](around:' + radii[k] + "," + lat + "," + lon + ');out center 20;';
-        return overpass(q).then(function (d) {
-          var items = (d.elements || []).map(function (e) {
-            var la = e.lat || (e.center && e.center.lat), lo = e.lon || (e.center && e.center.lon);
-            if (la == null) return null;
-            var t = e.tags || {};
-            return { lat: la, lon: lo, name: t["name:ar"] || t.name || "مستشفى", dist: hav(lat, lon, la, lo) };
-          }).filter(Boolean).sort(function (a, b) { return a.dist - b.dist; });
+        var R = radii[k] / 1000;
+        return firstNonEmpty([
+          overpass(q).then(function (d) { return toItems(d.elements || [], lat, lon); }),
+          ph.then(function (it) { return it.filter(function (x) { return x.dist <= R; }); })
+        ]).then(function (items) {
           if (items.length) return items.slice(0, 5);
           if (++k < radii.length) return step();
           return [];
@@ -89,6 +116,8 @@
       });
     }
     if (!btn) return;
+    var btn2 = document.getElementById("findNearest2");
+    if (btn2) btn2.addEventListener("click", function () { btn.click(); btn2.disabled = true; setTimeout(function () { btn2.disabled = false; }, 4000); });
     btn.addEventListener("click", function () {
       if (!navigator.geolocation) { status("❌ المتصفح لا يدعم تحديد الموقع، اتصل بـ 123", "error"); return; }
       btn.disabled = true; if (info) info.classList.remove("visible");
