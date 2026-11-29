@@ -8,44 +8,60 @@
 <title>لوحة الإدارة | الصحة والسلامة</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Cairo',Tahoma,sans-serif;background:#faf6f6;color:#2a1010;min-height:100vh}
-header{background:#650101;color:#fff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-header h1{font-size:19px}
-.btn{border:0;border-radius:10px;padding:9px 16px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;background:#650101;color:#fff}
+body{font-family:'Cairo',Tahoma,sans-serif;background:#faf6f6;color:#2a1010;min-height:100vh;padding-bottom:90px}
+header{background:#650101;color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:5}
+header h1{font-size:18px}
+.btn{border:0;border-radius:12px;padding:10px 18px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;background:#650101;color:#fff}
 .btn.light{background:#fff;color:#650101;border:1px solid #650101}
-.btn.del{background:#fff;color:#650101;border:1px solid #650101;padding:6px 12px}
-.wrap{max-width:1100px;margin:0 auto;padding:18px}
+.btn.sm{padding:6px 12px;font-size:13px}
+.wrap{max-width:640px;margin:0 auto;padding:14px}
 .center{max-width:380px;margin:12vh auto;background:#fff;border-radius:16px;padding:30px;text-align:center;box-shadow:0 4px 18px rgba(101,1,1,.12)}
 .center h2{color:#650101;margin-bottom:10px}.center p{margin-bottom:18px;color:#555}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
-.stat{background:#fff;border-radius:14px;padding:14px;box-shadow:0 2px 10px rgba(101,1,1,.08)}
-.stat b{display:block;font-size:26px;color:#650101}
-.bar{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
-.bar input{flex:1;min-width:180px;padding:10px 14px;border:1px solid #d9c4c4;border-radius:10px;font-family:inherit;font-size:14px}
-.card{background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(101,1,1,.08);overflow:auto}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th{background:#650101;color:#fff;padding:10px;text-align:right;white-space:nowrap}
-td{padding:10px;border-bottom:1px solid #f0e4e4;vertical-align:top}
-tr.det td{background:#fcf7f7;font-size:13px}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#650101;color:#fff;padding:10px 20px;border-radius:10px;display:none;z-index:9}
+.count{background:#fff;border-radius:14px;padding:12px 16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(101,1,1,.08);font-weight:700}
+.count b{font-size:26px;color:#650101}
+.count small{display:block;font-weight:400;color:#777;font-size:12px}
+#q{width:100%;padding:12px 16px;border:1px solid #d9c4c4;border-radius:12px;font-family:inherit;font-size:15px;margin-bottom:12px;background:#fff}
+.user{background:#fff;border-radius:14px;padding:14px 16px;margin-bottom:10px;box-shadow:0 2px 10px rgba(101,1,1,.08);display:flex;align-items:center;gap:12px;cursor:pointer;border:1px solid transparent}
+.user:active{border-color:#650101}
+.av{width:44px;height:44px;border-radius:50%;background:#650101;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;flex:none}
+.inf{flex:1;min-width:0}.inf b{display:block;font-size:16px}
+.inf span{display:block;font-size:13px;color:#666;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.inf em{font-style:normal;font-size:12px;color:#650101}
+.arr{color:#650101;font-size:20px}
+.fab{position:fixed;bottom:18px;right:50%;transform:translateX(50%);z-index:6;padding:14px 34px;font-size:17px;box-shadow:0 6px 18px rgba(101,1,1,.35);border-radius:50px}
+.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#2a1010;color:#fff;padding:10px 20px;border-radius:10px;display:none;z-index:9}
+#view{display:none;position:fixed;inset:0;background:#faf6f6;z-index:8;overflow:auto}
+#view .wrap{padding-top:10px}
+.back{background:none;border:0;color:#650101;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer;padding:6px 0;margin-bottom:8px}
+.hero{background:#650101;color:#fff;border-radius:16px;padding:20px;text-align:center;margin-bottom:12px}
+.hero .av{background:#fff;color:#650101;margin:0 auto 8px;width:64px;height:64px;font-size:26px}
+.hero h2{font-size:20px}.hero p{opacity:.85;font-size:14px;word-break:break-all}
+.box{background:#fff;border-radius:14px;padding:6px 16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(101,1,1,.08)}
+.box h3{color:#650101;font-size:15px;padding:10px 0 4px}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #f0e4e4;font-size:14px}
+.kv:last-child{border:0}.kv span{color:#777}.kv b{text-align:left;word-break:break-all}
+.dz{margin:18px 0 30px;text-align:center}
+.dz .btn{background:#fff;color:#650101;border:1px solid #650101;width:100%}
 dialog{border:0;border-radius:16px;padding:22px;width:min(420px,92vw);margin:auto}
 dialog::backdrop{background:rgba(0,0,0,.45)}
 dialog h3{color:#650101;margin-bottom:12px}
-dialog input,dialog select{width:100%;padding:9px 12px;margin-bottom:8px;border:1px solid #d9c4c4;border-radius:8px;font-family:inherit;font-size:14px}
+dialog input,dialog select{width:100%;padding:11px 12px;margin-bottom:8px;border:1px solid #d9c4c4;border-radius:10px;font-family:inherit;font-size:15px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.acts{display:flex;gap:8px;margin-top:8px}
-a.lnk{color:#650101;cursor:pointer;text-decoration:underline}
+.acts{display:flex;gap:8px;margin-top:8px}.acts .btn{flex:1}
 </style>
 </head>
 <body>
 <div id="gate" class="center"><h2>لوحة إدارة الصحة والسلامة</h2><p>الدخول لحساب المسؤول فقط</p><button class="btn" id="gbtn">الدخول بحساب Google</button><p id="gmsg" style="margin-top:14px;color:#650101"></p></div>
 <div id="app" style="display:none">
-<header><h1>لوحة الإدارة</h1><div><span id="me" style="font-size:13px;margin-left:10px"></span><button class="btn light" id="out">خروج</button></div></header>
+<header><h1>لوحة الإدارة</h1><div><span id="me" style="font-size:12px;margin-left:8px"></span><button class="btn light sm" id="out">خروج</button></div></header>
 <div class="wrap">
-<div class="stats"><div class="stat"><b id="s1">0</b>إجمالي المستخدمين</div><div class="stat"><b id="s2">0</b>جوجل</div><div class="stat"><b id="s3">0</b>بريد وكلمة مرور</div><div class="stat"><b id="s4">0</b>نتائج اختبارات</div></div>
-<div class="bar"><input id="q" placeholder="ابحث بالاسم أو البريد..."><button class="btn" id="add">+ إضافة مستخدم</button><button class="btn light" id="ref">تحديث</button></div>
-<div class="card"><table><thead><tr><th>الاسم</th><th>البريد</th><th>العمر</th><th>المحافظة</th><th>فصيلة الدم</th><th>التسجيل</th><th>الدخول</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
-</div></div>
+<div class="count"><div>عدد المستخدمين<small id="sub"></small></div><b id="s1">0</b></div>
+<input id="q" placeholder="🔍 ابحث بالاسم أو البريد...">
+<div id="list"></div>
+</div>
+<button class="btn fab" id="add">+ إضافة مستخدم</button>
+</div>
+<div id="view"><div class="wrap"><button class="back" id="back">→ رجوع</button><div id="vbody"></div></div></div>
 <dialog id="dlg"><h3>إضافة مستخدم</h3>
 <div class="row2"><input id="f1" placeholder="الاسم الأول"><input id="f2" placeholder="اسم العائلة"></div>
 <input id="f3" type="email" placeholder="البريد الإلكتروني" dir="ltr"><input id="f4" type="text" placeholder="كلمة المرور (8 أحرف على الأقل)" dir="ltr">
@@ -64,17 +80,27 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return
 function fd(d){return d?new Date(d).toLocaleDateString("ar-EG"):"—"}
 $("gbtn").onclick=function(){sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}})};
 $("out").onclick=function(){sb.auth.signOut().then(function(){location.reload()})};
-function load(){sb.rpc("fa_admin_users").then(function(r){if(r.error){toast("تعذر التحميل");return}DATA=r.data||[];render()})}
+function load(){sb.rpc("fa_admin_users").then(function(r){if(r.error){toast("تعذر التحميل");return}DATA=r.data||[];render();if(CUR)show(CUR)})}
+var CUR=null;
+function nm(u){var p=u.profile||{};return((p.first_name||"")+" "+(p.last_name||"")).trim()||(u.email||"").split("@")[0]}
 function render(){
- var q=$("q").value.trim().toLowerCase(),rows=DATA.filter(function(u){var p=u.profile||{};return !q||((u.email||"")+" "+(p.first_name||"")+" "+(p.last_name||"")).toLowerCase().indexOf(q)>-1});
- $("s1").textContent=DATA.length;$("s2").textContent=DATA.filter(function(u){return u.provider==="google"}).length;$("s3").textContent=DATA.filter(function(u){return u.provider==="email"}).length;
- $("s4").textContent=DATA.reduce(function(a,u){return a+(u.quizzes||[]).length},0);
- $("tb").innerHTML=rows.map(function(u){var p=u.profile||{};return '<tr><td>'+esc(((p.first_name||"")+" "+(p.last_name||"")).trim()||"—")+'<br><a class="lnk" data-i="'+u.id+'">التفاصيل</a></td><td dir="ltr" style="text-align:right">'+esc(u.email)+'</td><td>'+esc(p.age)+'</td><td>'+esc(p.governorate||"—")+'</td><td>'+esc(p.blood_type||"—")+'</td><td>'+fd(u.created_at)+'</td><td>'+fd(u.last_sign_in_at)+'</td><td><button class="btn del" data-d="'+u.id+'">حذف</button></td></tr><tr class="det" id="d'+u.id+'" style="display:none"><td colspan="8">النوع: '+esc((p.gender)||"—")+' · طريقة التسجيل: '+esc(u.provider)+' · فيديوهات مكتملة: '+(u.videos||[]).length+' ('+esc((u.videos||[]).join("، "))+')<br>الاختبارات: '+((u.quizzes||[]).map(function(z){return esc(z.topic)+" "+z.score+"/"+z.total}).join(" | ")||"لا يوجد")+'</td></tr>'}).join("")||'<tr><td colspan="8" style="text-align:center;padding:24px">لا يوجد مستخدمين</td></tr>';
+ var q=$("q").value.trim().toLowerCase(),rows=DATA.filter(function(u){return !q||(u.email+" "+nm(u)).toLowerCase().indexOf(q)>-1});
+ $("s1").textContent=DATA.length;$("sub").textContent=q?("النتائج: "+rows.length):"";
+ $("list").innerHTML=rows.map(function(u){return '<div class="user" data-i="'+u.id+'"><div class="av">'+esc(nm(u).charAt(0).toUpperCase())+'</div><div class="inf"><b>'+esc(nm(u))+'</b><span dir="ltr" style="text-align:right">'+esc(u.email)+'</span><em>انضم: '+fd(u.created_at)+'</em></div><div class="arr">‹</div></div>'}).join("")||'<p style="text-align:center;padding:24px;color:#777">لا يوجد مستخدمين</p>';
 }
-$("q").oninput=render;$("ref").onclick=load;
-$("tb").onclick=function(e){var t=e.target,i=t.getAttribute("data-i"),d=t.getAttribute("data-d");
- if(i){var r=$("d"+i);r.style.display=r.style.display==="none"?"table-row":"none"}
- if(d&&confirm("متأكد إنك عايز تحذف المستخدم ده وكل بياناته؟ مش هتقدر تتراجع.")){sb.rpc("fa_admin_delete_user",{uid:d}).then(function(r){if(r.error)toast("فشل الحذف");else{toast("تم الحذف");load()}})}};
+function kv(k,v){return '<div class="kv"><span>'+k+'</span><b>'+esc(v==null||v===""?"—":v)+'</b></div>'}
+function show(id){var u=DATA.filter(function(x){return x.id===id})[0];if(!u){CUR=null;$("view").style.display="none";return}CUR=id;var p=u.profile||{};
+ $("vbody").innerHTML='<div class="hero"><div class="av">'+esc(nm(u).charAt(0).toUpperCase())+'</div><h2>'+esc(nm(u))+'</h2><p dir="ltr">'+esc(u.email)+'</p></div>'+
+ '<div class="box"><h3>البيانات الشخصية</h3>'+kv("الاسم الأول",p.first_name)+kv("اسم العائلة",p.last_name)+kv("العمر",p.age)+kv("النوع",p.gender)+kv("المحافظة",p.governorate)+kv("فصيلة الدم",p.blood_type)+'</div>'+
+ '<div class="box"><h3>الحساب</h3>'+kv("طريقة التسجيل",u.provider==="google"?"Google":"بريد وكلمة مرور")+kv("تاريخ التسجيل",fd(u.created_at))+kv("آخر دخول",fd(u.last_sign_in_at))+'</div>'+
+ '<div class="box"><h3>الفيديوهات المكتملة ('+(u.videos||[]).length+')</h3>'+((u.videos||[]).map(function(v){return kv(v,"✓")}).join("")||'<div class="kv"><span>لا يوجد</span></div>')+'</div>'+
+ '<div class="box"><h3>نتائج الاختبارات ('+(u.quizzes||[]).length+')</h3>'+((u.quizzes||[]).map(function(z){return kv(z.topic,z.score+" / "+z.total+" · "+fd(z.at))}).join("")||'<div class="kv"><span>لا يوجد</span></div>')+'</div>'+
+ '<div class="dz"><button class="btn" id="delu">حذف المستخدم</button></div>';
+ $("view").style.display="block";$("view").scrollTop=0;
+ $("delu").onclick=function(){if(confirm("متأكد إنك عايز تحذف "+nm(u)+" وكل بياناته؟ مش هتقدر تتراجع.")){sb.rpc("fa_admin_delete_user",{uid:u.id}).then(function(r){if(r.error)toast("فشل الحذف");else{toast("تم الحذف");CUR=null;$("view").style.display="none";load()}})}}}
+$("q").oninput=render;
+$("list").onclick=function(e){var c=e.target.closest(".user");if(c)show(c.getAttribute("data-i"))};
+$("back").onclick=function(){CUR=null;$("view").style.display="none"};
 $("add").onclick=function(){$("dlg").showModal()};$("cancel").onclick=function(){$("dlg").close()};
 $("save").onclick=function(){var em=$("f3").value.trim(),pw=$("f4").value;if(!em||pw.length<8){toast("اكتب البريد وكلمة مرور 8 أحرف على الأقل");return}
  sb.rpc("fa_admin_add_user",{p_email:em,p_password:pw,p_first:$("f1").value||null,p_last:$("f2").value||null,p_age:$("f5").value?parseInt($("f5").value,10):null,p_gender:$("f6").value||null,p_gov:$("f7").value||null,p_blood:$("f8").value||null}).then(function(r){if(r.error)toast("فشلت الإضافة (ممكن البريد مستخدم)");else{toast("تمت الإضافة");$("dlg").close();["f1","f2","f3","f4","f5","f6","f7","f8"].forEach(function(k){$(k).value=""});load()}})};
