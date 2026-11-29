@@ -9,7 +9,7 @@
       info = document.getElementById("hospitalInfo"), nm = document.getElementById("hospitalName"),
       ds = document.getElementById("hospitalDist"), lk = document.getElementById("hospitalLink"), list = document.getElementById("hosList");
     var hospIcon = L.divIcon({ className: "", html: '<div style="font-size:30px;line-height:1;filter:drop-shadow(0 2px 5px rgba(0,0,0,.4))">🏥</div>', iconSize: [34, 34], iconAnchor: [17, 34], popupAnchor: [0, -36] });
-    var SERVERS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"];
+    var SERVERS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter", "https://overpass.private.coffee/api/interpreter"];
 
     function status(msg, type) { if (!st) return; st.textContent = msg; st.className = "map-status " + type; }
     function hav(a, b, c, d) {
@@ -18,19 +18,24 @@
       return 2 * R * Math.asin(Math.sqrt(x));
     }
     function overpass(q) {
-      var i = 0;
-      function go() {
-        return fetch(SERVERS[i], { method: "POST", body: "data=" + encodeURIComponent(q), headers: { "Content-Type": "application/x-www-form-urlencoded" } })
-          .then(function (r) { if (!r.ok) throw new Error("op " + r.status); return r.json(); })
-          .catch(function (e) { if (++i < SERVERS.length) return go(); throw e; });
-      }
-      return go();
+      /* ask all servers at once, take the first good answer (public servers are often slow) */
+      return new Promise(function (resolve, reject) {
+        var left = SERVERS.length, done = false;
+        SERVERS.forEach(function (u) {
+          var ctl = ("AbortController" in window) ? new AbortController() : null;
+          var t = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
+          fetch(u, { method: "POST", body: "data=" + encodeURIComponent(q), headers: { "Content-Type": "application/x-www-form-urlencoded" }, signal: ctl ? ctl.signal : undefined })
+            .then(function (r) { if (!r.ok) throw new Error("op " + r.status); return r.json(); })
+            .then(function (d) { clearTimeout(t); if (!done) { done = true; resolve(d); } })
+            .catch(function (e) { clearTimeout(t); if (--left === 0 && !done) reject(e); });
+        });
+      });
     }
     function search(lat, lon) {
       var radii = [3000, 7000, 15000, 30000], k = 0;
       function step() {
         status("🔍 جاري البحث في نطاق " + radii[k] / 1000 + " كم…", "loading");
-        var q = '[out:json][timeout:25];(node["amenity"="hospital"](around:' + radii[k] + "," + lat + "," + lon + ');way["amenity"="hospital"](around:' + radii[k] + "," + lat + "," + lon + ');relation["amenity"="hospital"](around:' + radii[k] + "," + lat + "," + lon + '););out center 40;';
+        var q = '[out:json][timeout:15];nwr["amenity"="hospital"](around:' + radii[k] + "," + lat + "," + lon + ');out center 20;';
         return overpass(q).then(function (d) {
           var items = (d.elements || []).map(function (e) {
             var la = e.lat || (e.center && e.center.lat), lo = e.lon || (e.center && e.center.lon);
