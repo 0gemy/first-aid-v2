@@ -1,0 +1,40 @@
+{
+ "name": "الصحة والسلامة",
+ "short_name": "الصحة والسلامة",
+ "description": "إسعافات أولية، أقرب مستشفى، ومساعد ذكي",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#fffaf0",
+ "theme_color": "#650101",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "الطوارئ",
+   "url": "emergency-main/emergency.html"
+  },
+  {
+   "name": "المساعد الذكي",
+   "url": "chat-ai-main/index.html"
+  }
+ ]
+}

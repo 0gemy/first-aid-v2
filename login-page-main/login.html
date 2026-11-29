@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول | الصحة والسلامة</title>
+        <link rel="icon" type="image/png" href="../img/IMG-20260308-WA0043 (1).svg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../vendor/fa/css/all.min.css">
+    <link rel="stylesheet" href="../fonts/cairo.css">
+    <link rel="stylesheet" href="../css/app.css">
+    <link rel="manifest" href="../manifest.webmanifest">
+    <meta name="theme-color" content="#650101">
+    <link rel="apple-touch-icon" href="../icons/icon-192.png">
+    <link rel="icon" type="image/png" href="../icons/icon-192.png">
+    <meta name="description" content="سجّل دخولك بالبريد أو حساب جوجل لحفظ تقدمك في الدروس والاختبارات.">
+    <link rel="canonical" href="https://0gemy.github.io/first-aid-v2/login-page-main/login.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ar_EG">
+    <meta property="og:site_name" content="الصحة والسلامة">
+    <meta property="og:title" content="تسجيل الدخول | الصحة والسلامة">
+    <meta property="og:description" content="سجّل دخولك بالبريد أو حساب جوجل لحفظ تقدمك في الدروس والاختبارات.">
+    <meta property="og:url" content="https://0gemy.github.io/first-aid-v2/login-page-main/login.html">
+    <meta property="og:image" content="https://0gemy.github.io/first-aid-v2/img/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://0gemy.github.io/first-aid-v2/img/og.png">
+</head>
+<body>
+    <div class="container">
+        <div class="left">
+            <img src="login.jpeg" alt="صورة" loading="lazy" decoding="async">
+            <div class="overlay-content">
+                <h3>انقاذ الأرواح يبدأ بخطوة</h3>
+                <div class="lines">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <a class="back-btn" href="../index.html">→ الرجوع للموقع</a>
+            </div>
+        </div>
+        <div class="right">
+            <h1>تسجيل دخول <br> إلي حسابك</h1>
+            <form>
+                <label>البريد الإلكتروني</label>
+                <input type="email" name="email" placeholder="ادخل البريد الإلكتروني" required autocomplete="email">
+                <label>كلمة المرور</label>
+                <div class="password-container">
+                    <input type="password" placeholder="ادخل كلمة المرور" id="password" name="password" autocomplete="current-password">
+                    <i class="fa-regular fa-eye eye" onclick="togglePassword()"></i>
+                </div>
+                <div class="options">
+                    <label class="remember">
+                        <input type="checkbox">
+                        حفظ كلمة المرور
+                    </label>
+                    <a href="#" class="forgot">نسيت كلمة المرور؟</a>
+                </div>
+                <button type="submit">تسجيل الدخول</button>
+                <div class="divider">
+                    <span></span>
+                    أو سجل لدي
+                    <span></span>
+                </div>
+                <button type="button" class="google google-btn">
+                    <img src="../img/google.svg" loading="lazy" decoding="async">
+                    المتابعة باستخدام Google
+                </button>
+            </form>
+        </div>
+    </div>
+    <script>
+        function togglePassword() {
+            var pass = document.getElementById("password");
+            if (pass.type === "password") {
+                pass.type = "text";
+            } else {
+                pass.type = "password";
+            }
+        }
+    </script>
+<script src="../vendor/supabase.js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/topics.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/app-common.js"></script>
+<script src="forms.js"></script>
+<script src="../js/pwa.js"></script>
+</body>
+</html>

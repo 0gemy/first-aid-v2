@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبارالانعاش االقلبي | الصحة والسلامة</title>
+  <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="../../fonts/cairo.css">
+    <link rel="stylesheet" href="../../css/app.css">
+    <link rel="manifest" href="../../manifest.webmanifest">
+    <meta name="theme-color" content="#650101">
+    <link rel="apple-touch-icon" href="../../icons/icon-192.png">
+    <link rel="icon" type="image/png" href="../../icons/icon-192.png">
+    <meta name="description" content="اختبر معلوماتك في الإسعافات الأولية: الانعاش االقلبي. احصل على شهادة عند النجاح.">
+    <link rel="canonical" href="https://0gemy.github.io/first-aid-v2/Education/Quiz/الانعاش القلبي.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ar_EG">
+    <meta property="og:site_name" content="الصحة والسلامة">
+    <meta property="og:title" content="اختبارالانعاش االقلبي | الصحة والسلامة">
+    <meta property="og:description" content="اختبر معلوماتك في الإسعافات الأولية: الانعاش االقلبي. احصل على شهادة عند النجاح.">
+    <meta property="og:url" content="https://0gemy.github.io/first-aid-v2/Education/Quiz/الانعاش القلبي.html">
+    <meta property="og:image" content="https://0gemy.github.io/first-aid-v2/img/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://0gemy.github.io/first-aid-v2/img/og.png">
+</head>
+<body>
+
+  <div class="quiz-wrapper">
+
+    <!-- Right Quiz Panel -->
+    <div class="quiz-panel">
+
+      <!-- Header: progress + counter -->
+      <div class="quiz-header">
+        <span class="question-counter" id="questionCounter">1 / 10</span>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+      </div>
+
+      <!-- Remaining Counter (shows after answering) -->
+      <div class="remaining-counter" id="remainingCounter"></div>
+
+      <!-- Question -->
+      <h1 class="question-title" id="questionTitle"></h1>
+      <p class="question-subtitle" id="questionSubtitle"></p>
+
+      <!-- Options -->
+      <div class="options-container" id="optionsContainer"></div>
+
+      <!-- Feedback -->
+      <div class="feedback-box" id="feedbackBox"></div>
+
+      <!-- Navigation Buttons -->
+      <div class="nav-buttons">
+        <button class="btn-continue" id="btnContinue">استمر</button>
+        <button class="btn-back" id="btnBack">الرجوع </button>
+      </div>
+
+    </div>
+
+    <!-- Left Image Panel -->
+    <div class="image-panel">
+      <div class="image-slider" id="imageSlider"></div>
+      <div class="image-overlay"></div>
+      <div class="dots-container" id="dotsContainer"></div>
+      <button class="back-site-btn" onclick="location.href='../Education.html'">← الرجوع للموقع</button>
+    </div>
+
+  </div>
+
+  <script>
+    // ===== DATA =====
+
+const images = [
+  "img/download.jpg",
+  "img/First Aid At Home.webp",
+  "img/Tu Paramédico Y Tu Personaje.jpg",
+];
+
+const questions = [
+  {
+    question: "ما الهدف الأساسي من الإنعاش القلبي الرئوي؟",
+    subtitle: "قم باختيار الاجابه الصحيحه",
+    options: ["تقليل الألم", "إعادة الدورة الدموية والتنفس للمصاب", "خفض درجة الحرارة", "علاج الكسر"],
+    correct: 1, // B
+  },
+  {
+    question: "ما أول خطوة عند رؤية شخص فاقد الوعي؟",
+    subtitle: "قم باختيار الاجابه الصحيحه",
+    options: ["إعطاؤه ماء", "التأكد من استجابته والتنفس", "جعله يجلس", "تركه ليستريح"],
+    correct: 1, // B
+  },
+  {
+    question: "إذا كان المصاب لا يتنفس، ماذا يجب فعله؟",
+    subtitle: "قم باختيار الاجابه الصحيحه",
+    options: ["إعطاؤه طعام", "البدء بالإنعاش القلبي الرئوي", "جعله يمشي", "ضربه على الظهر"],
+    correct: 1, // B
+  },
+  {
+    question: "أين يتم وضع اليدين أثناء الضغطات الصدرية؟",
+    subtitle: "قم باختيار الاجابه الصحيحه",
+    options: ["أعلى البطن", "منتصف الصدر", "الكتف", "الرقبة"],
+    correct: 1, // B
+  },
+  {
+    question: "ما الهدف من الضغطات الصدرية أثناء الإنعاش؟",
+    subtitle: "قم باختيار الاجابه الصحيحه",
+    options: ["تحريك العضلات", "دفع الدم إلى القلب والدماغ", "تقليل الألم", "زيادة التنفس فقط"],
+    correct: 1, // B
+  },
+  {
+    question: "ما الجهاز الذي يمكن استخدامه لمساعدة القلب على العودة للنبض؟",
+    subtitle: "قم باختيار الاجابه الصحيحه",
+    options: ["جهاز قياس الضغط", "جهاز مزيل الرجفان الخارجي (AED)", "جهاز التنفس", "جهاز قياس الحرارة"],
+    correct: 1, // B
+  },
+  {
+    question: "ماذا يفعل جهاز مزيل الرجفان الخارجي؟",
+    subtitle: "قم باختيار الاجابه الصحيحه",
+    options: ["يقيس ضغط الدم", "يعطي صدمة كهربائية للقلب", "يقيس درجة الحرارة", "يوقف التنفس"],
+    correct: 1, // B
+  },
+  {
+    question: "عند استخدام جهاز AED يجب:",
+    subtitle: "قم باختيار الاجابه الصحيحه",
+    options: ["تجاهل التعليمات", "اتباع التعليمات الصوتية للجهاز", "إيقاف الإنعاش", "إزالة الأقطاب"],
+    correct: 1, // B
+  },
+  {
+    question: "أثناء الإنعاش القلبي الرئوي يجب الاستمرار في:",
+    subtitle: "قم باختيار الاجابه الصحيحه",
+    options: ["الضغطات الصدرية", "إعطاء الماء", "تدليك اليدين", "جعل المصاب يجلس"],
+    correct: 0, // A
+  },
+  {
+    question: "متى يتم التوقف عن الإنعاش القلبي الرئوي؟",
+    subtitle: "قم باختيار الاجابه الصحيحه",
+    options: ["بعد دقيقة", "عند وصول الإسعاف أو استعادة المصاب للتنفس", "بعد تعب المسعف مباشرة", "عند تحريك المصاب"],
+    correct: 1, // B
+  },
+];
+
+// ===== STATE =====
+let currentQuestion = 0;
+let answered        = false;
+let currentImg      = 0;
+let score           = 0;
+
+// ===== DOM REFS =====
+const imageSlider      = document.getElementById("imageSlider");
+const dotsContainer    = document.getElementById("dotsContainer");
+const progressBar      = document.getElementById("progressBar");
+const questionCounter  = document.getElementById("questionCounter");
+const questionTitle    = document.getElementById("questionTitle");
+const questionSubtitle = document.getElementById("questionSubtitle");
+const optionsContainer = document.getElementById("optionsContainer");
+const feedbackBox      = document.getElementById("feedbackBox");
+const remainingCounter = document.getElementById("remainingCounter");
+const btnContinue      = document.getElementById("btnContinue");
+const btnBack          = document.getElementById("btnBack");
+
+// ===== IMAGE SLIDER =====
+
+function buildDots() {
+  if (!dotsContainer) return;
+  dotsContainer.innerHTML = "";
+  images.forEach((_, i) => {
+    const dot = document.createElement("div");
+    dot.className = "dot" + (i === 0 ? " active" : "");
+    dotsContainer.appendChild(dot);
+  });
+}
+
+function updateImage() {
+  if (!imageSlider) return;
+  // fade out slowly (800ms)
+  imageSlider.style.transition = "opacity 0.8s ease";
+  imageSlider.style.opacity = "0";
+  setTimeout(() => {
+    imageSlider.style.backgroundImage = `url('${images[currentImg]}')`;
+    // fade in slowly (1000ms)
+    imageSlider.style.transition = "opacity 1s ease";
+    imageSlider.style.opacity = "1";
+    document.querySelectorAll(".dot").forEach((d, i) => {
+      d.classList.toggle("active", i === currentImg);
+    });
+  }, 800);
+}
+
+function startSlider() {
+  if (!imageSlider) return;
+  imageSlider.style.backgroundImage = `url('${images[0]}')`;
+  imageSlider.style.opacity = "1";
+  setInterval(() => {
+    currentImg = (currentImg + 1) % images.length;
+    updateImage();
+  }, 4000);
+}
+
+// ===== PROGRESS BAR =====
+function updateProgress(forceComplete) {
+  if (!progressBar) return;
+  const pct = forceComplete
+    ? 100
+    : Math.round((currentQuestion / questions.length) * 100);
+  progressBar.style.width = pct + "%";
+}
+
+// ===== QUIZ =====
+
+function loadQuestion(index) {
+  const q = questions[index];
+  answered = false;
+
+  // counter & progress
+  if (questionCounter) questionCounter.textContent = `${index + 1} / ${questions.length}`;
+  updateProgress();
+
+  // titles
+  if (questionTitle) questionTitle.textContent    = q.question;
+  if (questionSubtitle) questionSubtitle.textContent = q.subtitle;
+
+  // clear feedback & remaining counter
+  if (feedbackBox) {
+    feedbackBox.className   = "feedback-box";
+    feedbackBox.textContent = "";
+  }
+  if (remainingCounter) remainingCounter.innerHTML = "";
+
+  // show continue btn if hidden
+  if (btnContinue) btnContinue.style.display = "";
+
+  // build options
+  if (optionsContainer) {
+    optionsContainer.innerHTML = "";
+    q.options.forEach((opt, i) => {
+      const btn         = document.createElement("button");
+      btn.className     = "option-btn";
+      btn.dataset.idx   = i;
+      btn.innerHTML     = `<span class="option-text">${opt}</span><span class="option-icon"></span>`;
+      btn.addEventListener("click", () => handleAnswer(i));
+      optionsContainer.appendChild(btn);
+    });
+  }
+}
+
+function handleAnswer(selectedIdx) {
+  if (answered) return;
+  answered = true;
+
+  const q       = questions[currentQuestion];
+  const buttons = optionsContainer.querySelectorAll(".option-btn");
+
+  if (selectedIdx === q.correct) score++;
+
+  buttons.forEach((btn, i) => {
+    btn.disabled   = true;
+    const icon     = btn.querySelector(".option-icon");
+
+    if (i === q.correct) {
+      btn.classList.add("correct");
+      if (icon) {
+        icon.textContent = "✔";
+        icon.className   = "option-icon ok";
+      }
+    } else if (i === selectedIdx) {
+      btn.classList.add("wrong");
+      if (icon) {
+        icon.textContent = "✖";
+        icon.className   = "option-icon bad";
+      }
+    } else {
+      btn.classList.add("dimmed");
+    }
+  });
+
+  // remaining questions
+  const remaining = questions.length - (currentQuestion + 1);
+
+  if (remainingCounter) {
+    if (remaining > 0) {
+      remainingCounter.innerHTML = `
+        <span class="rc-icon">📋</span>
+        تبقى <strong>${remaining}</strong> سؤال من أصل <strong>${questions.length}</strong>
+      `;
+      remainingCounter.className = "remaining-counter show";
+    } else {
+      remainingCounter.innerHTML = `<span class="rc-icon">🎯</span> هذا هو السؤال الأخير!`;
+      remainingCounter.className = "remaining-counter show last";
+    }
+  }
+
+  if (feedbackBox) {
+    if (selectedIdx === q.correct) {
+      feedbackBox.innerHTML = `✔ إجابة صحيحة! أحسنت 🎉`;
+      feedbackBox.className = "feedback-box show success";
+    } else {
+      feedbackBox.innerHTML = `✖ إجابة خاطئة — الإجابة الصحيحة هي: <strong>${q.options[q.correct]}</strong>`;
+      feedbackBox.className = "feedback-box show error";
+    }
+  }
+}
+
+// ===== END SCREEN =====
+
+function showEndScreen() {
+  try {
+    var __t = window.FA_topicByQuizFile && FA_topicByQuizFile(location.pathname);
+    if (__t && window.FA) {
+      FA.saveQuiz(__t.slug, score, questions.length);
+      setTimeout(function () {
+        var es = document.querySelector(".end-screen"); if (!es) return;
+        var note = document.createElement("div"); note.style.cssText = "margin-top:14px;text-align:center;font-weight:700";
+        if (FA.passed(__t.slug)) note.innerHTML = '<a class="fa-cert-btn" href="../../certificate.html?t=' + __t.slug + '">🎓 احصل على شهادتك</a>';
+        else note.textContent = "محتاج " + FA_CONFIG.PASS_PERCENT + "% على الأقل علشان تاخد الشهادة، جرّب تاني!";
+        if (!FA.user) { var l = document.createElement("div"); l.style.cssText = "margin-top:8px;font-size:14px;font-weight:600"; l.innerHTML = 'سجّل دخولك علشان نتيجتك تتحفظ على حسابك: <a href="../../login-page-main/login.html">تسجيل دخول</a>'; note.appendChild(l); }
+        es.appendChild(note);
+      }, 60);
+    }
+  } catch (e) { console.warn(e); }
+  updateProgress(true);
+
+  const total = questions.length;
+  const pct   = Math.round((score / total) * 100);
+  const emoji = pct >= 80 ? "🏆" : pct >= 50 ? "👍" : "📚";
+  const msg   = pct >= 80 ? "ممتاز! أنت ملم بموضوع الإنعاش القلبي"
+              : pct >= 50 ? "جيد! يمكنك المراجعة لتحسين نتيجتك"
+              : "تحتاج لمراجعة موضوع الإسعافات الأولية أكثر";
+
+  if (questionCounter) questionCounter.textContent  = `${total} / ${total}`;
+  if (questionTitle) questionTitle.textContent    = "انتهى الاختبار!";
+  if (questionSubtitle) questionSubtitle.textContent = "إليك نتيجتك النهائية";
+  
+  if (feedbackBox) {
+    feedbackBox.className        = "feedback-box";
+    feedbackBox.textContent      = "";
+  }
+  if (remainingCounter) {
+    remainingCounter.innerHTML   = "";
+    remainingCounter.className   = "remaining-counter";
+  }
+  if (btnContinue) btnContinue.style.display    = "none";
+
+  if (optionsContainer) {
+    optionsContainer.innerHTML = `
+      <div class="end-screen">
+        <div class="end-emoji">${emoji}</div>
+        <div class="end-score">${score} / ${total}</div>
+        <div class="end-pct">${pct}%</div>
+        <p class="end-msg">${msg}</p>
+        <button class="btn-restart" onclick="restartQuiz()">🔄 إعادة الاختبار</button>
+      </div>
+    `;
+  }
+}
+
+function restartQuiz() {
+  currentQuestion = 0;
+  score           = 0;
+  loadQuestion(0);
+}
+
+// ===== BUTTON EVENTS =====
+
+if (btnContinue) {
+  btnContinue.addEventListener("click", () => {
+    if (!answered) {
+      if (feedbackBox) {
+        feedbackBox.innerHTML = "⚠️ الرجاء اختيار إجابة أولاً !";
+        feedbackBox.className = "feedback-box show warning";
+      }
+      optionsContainer.classList.add("shake");
+      setTimeout(() => optionsContainer.classList.remove("shake"), 500);
+      return;
+    }
+    if (currentQuestion < questions.length - 1) {
+      currentQuestion++;
+      loadQuestion(currentQuestion);
+    } else {
+      showEndScreen();
+    }
+  });
+}
+
+if (btnBack) {
+  btnBack.addEventListener("click", () => {
+    if (currentQuestion > 0) {
+      currentQuestion--;
+      loadQuestion(currentQuestion);
+    }
+  });
+}
+
+// ===== INIT =====
+buildDots();
+startSlider();
+loadQuestion(0);
+  </script>
+<script src="../../vendor/supabase.js"></script>
+<script src="../../js/config.js"></script>
+<script src="../../js/topics.js"></script>
+<script src="../../js/auth.js"></script>
+<script src="../../js/app-common.js"></script>
+<script src="../../js/pwa.js"></script>
+</body>
+</html>

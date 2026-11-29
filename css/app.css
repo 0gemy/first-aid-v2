@@ -1,0 +1,40 @@
+/* Additions for v2: progress, messages, call button, install banner */
+.fa-msg{margin:10px 0;padding:10px 14px;border-radius:10px;font-size:14px;line-height:1.6;display:none;text-align:center;font-family:'Cairo',sans-serif}
+.fa-msg.show{display:block}
+.fa-msg.err{background:#fde8e8;color:#8a1111;border:1px solid #f3b6b6}
+.fa-msg.ok{background:#e6f6ec;color:#14663a;border:1px solid #a9dfbf}
+.fa-call{position:fixed;bottom:18px;left:18px;z-index:9998;background:#c0121f;color:#fff!important;text-decoration:none;border-radius:50px;padding:11px 18px;font:700 15px 'Cairo',sans-serif;display:flex;gap:8px;align-items:center;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.fa-call:hover{background:#9d0e19}
+.fa-call i{font-size:16px}
+.fa-install{position:fixed;bottom:18px;right:18px;z-index:9998;background:#650101;color:#fff;border:0;border-radius:50px;padding:11px 18px;font:700 14px 'Cairo',sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3);display:none}
+.fa-offline{position:fixed;top:0;left:0;right:0;z-index:99999;background:#222;color:#fff;text-align:center;padding:6px;font:600 13px 'Cairo',sans-serif;display:none}
+/* education progress */
+.fa-progress-banner{max-width:1100px;margin:0 auto 24px;padding:16px 20px;border-radius:16px;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.08);display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-family:'Cairo',sans-serif}
+.fa-progress-banner .bar{flex:1;min-width:180px;height:12px;background:#eee;border-radius:10px;overflow:hidden}
+.fa-progress-banner .bar i{display:block;height:100%;background:#1d8e4f;width:0;transition:width .6s}
+.fa-progress-banner a{color:#650101;font-weight:700}
+.fa-badges{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 0;font:600 13px 'Cairo',sans-serif}
+.fa-badge{background:#f1f1f1;color:#444;border-radius:20px;padding:3px 10px}
+.fa-badge.ok{background:#e6f6ec;color:#14663a}
+.fa-badge.gold{background:#fff3cd;color:#7a5b00}
+.fa-cert-btn{display:inline-block;margin-top:8px;background:#1d8e4f;color:#fff!important;border-radius:10px;padding:6px 14px;font:700 14px 'Cairo',sans-serif;text-decoration:none}
+.fa-hidden{display:none!important}
+/* hospitals list */
+.hos-list{max-width:900px;margin:16px auto;padding:0;list-style:none;font-family:'Cairo',sans-serif}
+.hos-list li{background:#fff;border-radius:12px;padding:10px 14px;margin:8px 0;box-shadow:0 2px 10px rgba(0,0,0,.08);display:flex;justify-content:space-between;gap:10px;align-items:center;cursor:pointer}
+.hos-list li b{color:#650101}
+.hos-list li small{color:#666}
+.fa-ambulance{display:inline-flex;gap:8px;align-items:center;background:#c0121f;color:#fff!important;padding:12px 22px;border-radius:50px;font:800 17px 'Cairo',sans-serif;text-decoration:none;margin:10px 4px;box-shadow:0 6px 16px rgba(192,18,31,.4)}
+/* profile + certificate pages */
+.pf-wrap{max-width:900px;margin:40px auto 60px;padding:0 16px;font-family:'Cairo',sans-serif;min-height:55vh}
+.pf-card{background:#fff;border-radius:18px;padding:22px 26px;box-shadow:0 4px 18px rgba(0,0,0,.08);margin-bottom:20px}
+.pf-card h2,.pf-card h3{color:#650101;margin:0 0 12px}
+.pf-info{list-style:none;padding:0;margin:0 0 12px;line-height:2}
+.pf-btn{display:inline-block;background:#650101;color:#fff!important;border:0;border-radius:30px;padding:9px 22px;font:700 15px 'Cairo',sans-serif;text-decoration:none;cursor:pointer}
+.pf-btn.alt{background:#fff;color:#650101!important;border:2px solid #650101}
+.pf-btn.small{padding:4px 14px;font-size:13px}
+.pf-table{width:100%;border-collapse:collapse}
+.pf-table th,.pf-table td{padding:9px 8px;text-align:center;border-bottom:1px solid #eee}
+.pf-table th{color:#650101}
+.cert-wrap{max-width:1000px;margin:30px auto 60px;padding:0 16px;font-family:'Cairo',sans-serif;text-align:center;min-height:55vh}
+@media print{.navbar,.footer,.fa-call,.fa-install,#certDl,.cert-actions{display:none!important}}

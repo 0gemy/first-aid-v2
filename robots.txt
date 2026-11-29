@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://0gemy.github.io/first-aid-v2/sitemap.xml

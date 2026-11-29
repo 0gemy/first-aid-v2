@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head> 
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الصحة والسلامة | إسعافات أولية، أقرب مستشفى ومساعد ذكي</title>
+    <link rel="icon" type="image/png" href="img/IMG-20260308-WA0043 (1).svg">
+    <link rel="stylesheet" href="vendor/animate.min.css" />
+    <link rel="stylesheet" href="vendor/leaflet/leaflet.css"/>
+    <link rel="stylesheet" href="vendor/fa/css/all.min.css">
+    <link rel="stylesheet" href="style/wow.css">
+    <link rel="stylesheet" href="style/style.css">
+    <link rel="stylesheet" href="fonts/cairo.css">
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#650101">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link rel="icon" type="image/png" href="icons/icon-192.png">
+    <meta name="description" content="تعلم الإسعافات الأولية بالفيديو والاختبارات، اعرف أقرب مستشفى، واسأل المساعد الذكي في أي حالة طارئة. مجاني ويعمل بدون إنترنت.">
+    <link rel="canonical" href="https://0gemy.github.io/first-aid-v2/index.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ar_EG">
+    <meta property="og:site_name" content="الصحة والسلامة">
+    <meta property="og:title" content="الصحة والسلامة | إسعافات أولية، أقرب مستشفى ومساعد ذكي">
+    <meta property="og:description" content="تعلم الإسعافات الأولية بالفيديو والاختبارات، اعرف أقرب مستشفى، واسأل المساعد الذكي في أي حالة طارئة. مجاني ويعمل بدون إنترنت.">
+    <meta property="og:url" content="https://0gemy.github.io/first-aid-v2/index.html">
+    <meta property="og:image" content="https://0gemy.github.io/first-aid-v2/img/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://0gemy.github.io/first-aid-v2/img/og.png">
+</head>
+<body>
+
+<!-- ===== Preloader ===== -->
+<div id="preloader">
+  <div class="preloader-inner">
+    <img src="img/IMG-20260308-WA0043 (1).svg" class="preloader-logo" alt="logo">
+    <div class="heartbeat-icon">
+      <svg viewBox="0 0 100 60" xmlns="http://www.w3.org/2000/svg">
+        <polyline class="ecg-line" points="0,30 15,30 22,10 30,50 38,20 46,40 54,30 100,30"/>
+      </svg>
+    </div>
+    <p class="preloader-text">الصحة والسلامة</p>
+  </div>
+</div>
+<!-- ===== End Preloader ===== -->
+
+<nav class="navbar">
+    <div class="nav-right">
+      <a href="index.html"><img src="img/IMG-20260308-WA0043 (1).svg" alt="logo" class="logo-img"></a>
+        <a href="index.html" class="logo-text">الصحة والسلامة</a>
+    </div>
+    <div class="nav-center" id="navMenu">
+        <div class="close-btn" onclick="toggleMenu()">✕</div>
+        <a href="index.html">الرئيسية</a>
+        <a href="emergency-main/emergency.html">طوارئ</a>
+        <a href="Education/Education.html">تعلم</a>
+        <a href="chat-ai-main/index.html">مساعد ذكي</a>
+    </div>
+    <div class="nav-left">
+        <a href="login-page-main/login.html" class="btn-login">تسجيل دخول</a>
+        <a href="login-page-main/signup.html" class="btn-register">إنشاء حساب</a>
+        <div class="menu-icon" onclick="toggleMenu()">☰</div>
+    </div>
+</nav>
+<div class="overlay" onclick="toggleMenu()"></div>
+
+<!--start header-->
+<header class="header-home">
+    <div class="img-header">
+        <img src="img/Rectangle 2.webp" alt="" loading="lazy" decoding="async">
+    </div> 
+    <div class="header-content"> 
+        <h1>وعيك الطبي <br><span> مُنقذ حياتك </span></h1>
+        <p>
+            محتوى موثوق<br>
+            خدمات ذكية تساعدك في اللحظة المهمة 
+        </p>
+        <button class="ai-bot">
+            اسأل المساعد الذكي
+            <img src="img/timer-start.png" alt="" loading="lazy" decoding="async">
+        </button>
+    </div>
+</header>
+<!--End header home-->
+
+<section class="services">
+  <div class="container">
+    <h2 class="title-services wow animate__backInRight animate__slower">
+      كل ما <span>تحتاجه لسلامتك</span>
+    </h2>
+    <p class="title2">
+      نوفر لك مجموعة من الخدمات الصحية التوعوية<br>
+      التي تدعمك في الحالات الطارئة والتعليمية
+    </p>
+    <div class="cards">
+        <div class="card">
+            <div class="icon"><img src="img/book.png" alt="" loading="lazy" decoding="async"></div>
+            <p>نصائح وإرشادات طبية معتمدة<br>وموثوقة علميًا</p>
+        </div>
+        <div class="card">
+            <div class="icon"><img src="img/shield-tick.png" alt="" loading="lazy" decoding="async"></div>
+            <p>حماية بيانات المستخدمين<br>وخصوصيتهم مضمونة</p>
+        </div>
+        <div class="card">
+            <div class="icon"><img src="img/note-2.png" alt="" loading="lazy" decoding="async"></div>
+            <p>محتوى تعليمي موثوق لتعليم<br>الإسعافات الأولية للأطفال والكبار</p>
+        </div>
+        <div class="card">
+            <div class="icon"><img src="img/truck-time.png" loading="lazy" decoding="async"></div>
+            <p>استجابة سريعة مع أرقام الإسعاف<br>الحقيقية والمستشفيات القريبة</p>
+        </div>
+    </div>
+  </div>
+</section>
+
+<section class="next-section">
+  <div class="next-container">
+    <div class="learn-right">
+      <h2>
+        تعلم الإسعافات الأولية بسهولة <br>وثقة <span>لتكون مستعدًا</span> دائمًا
+      </h2>
+      <div class="learn-buttons">
+        <a href="Education/Education.html" class="btn btn-primary">ابدأ التعلم الآن</a>
+        <a href="emergency-main/emergency.html" class="btn btn-outline">اطلع على أبرز النصائح</a>
+      </div>
+    </div>
+    <div class="learn-left">
+      <p>
+        فيديوهات ودورات لجميع الأعمار تساعدك على تعلم الإسعافات الأولية
+        بطريقة سهلة وسريعة، وتجعلك جاهزًا للتصرف بثقة في أي حالة طارئة.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="video-section">
+  <div class="video">
+    <video controls width="400" autoplay muted loop playsinline preload="metadata">
+      <source src="img/v01.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
+
+<div class="assistant-section">
+    <h2 class="assistant-title wow animate__bounceInDown animate__slow">
+      مساعد ذكي يرشدك وقت الطوارئ
+    </h2>
+    <div class="assistant-content">
+      <div class="assistant-text">
+        <div class="feature wow animate__backInRight animated__slower">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 20.25c4.97 0 9-3.694 9-8.25s-4.03-8.25-9-8.25S3 7.444 3 12c0 2.104.859 4.023 2.273 5.48.432.447.74 1.04.586 1.641a4.483 4.483 0 0 1-.923 1.785A5.969 5.969 0 0 0 6 21c1.282 0 2.47-.402 3.445-1.087.81.22 1.668.337 2.555.337Z" />
+          </svg>
+          <p>يجيب على أسئلتك الصحية بسرعة ووضوح ويوفر إرشادات فورية للتعامل مع الحالات الطارئة الشائعة</p>
+        </div>
+        <div class="feature wow animate__backInRight animated__slower">
+          <img src="img/brain2.png" alt="" loading="lazy" decoding="async">
+          <p>إرشادات مبسطة تناسب جميع الأعمار يشرح الخطوات بطريقة سهلة للكبار والأطفال بدون تعقيد</p>
+        </div>
+        <div class="feature wow animate__backInRight animated__slower">
+          <img src="img/convert-3d-cube.png" alt="" loading="lazy" decoding="async">
+          <p>متاح في أي وقت ومن أي مكان يساعدك حتى قبل وصول الإسعاف أو التوجه لأقرب مركز</p>
+        </div>
+        <div class="feature wow animate__backInRight animated__slower">
+          <img src="img/shield-tick.png" alt="" loading="lazy" decoding="async">
+          <p>مبني على مصادر طبية موثوقة يعتمد على إرشادات معتمدة في الإسعافات الأولية والتوعية الصحية</p>
+        </div>
+      </div>
+      <div class="assistant-image">
+        <img src="img/Screenshot 2026-01-26 052806 1.png" alt="assistant" loading="lazy" decoding="async">
+      </div>
+    </div>
+</div>
+
+<!--===========================Map================================-->
+<section class="nearest-center">
+  <h2 class="nc-title">أقرب مركز</h2>
+  <p class="nc-subtitle">
+    كل دقيقة بتفرق، اعرف <span>أقرب مركز بسرعة</span>
+  </p>
+  <div class="map-status hidden" id="mapStatus"></div>
+  <div id="nc-map"></div>
+  <div style="text-align:center"><a class="fa-ambulance" href="tel:123"><i class="fa-solid fa-phone-volume"></i> اتصل بالإسعاف 123</a></div>
+  <div class="hospital-info" id="hospitalInfo">
+    <h4 id="hospitalName">🏥 اسم المستشفى</h4>
+    <p id="hospitalDist"></p>
+    <a id="hospitalLink" href="#" target="_blank">🗺️ افتح الاتجاهات في Google Maps</a>
+  </div>
+  <ul class="hos-list" id="hosList"></ul>
+  <div class="nc-cards">
+    <div class="nc-card">
+      <div class="nc-icon">
+        <img src="img/location-tick.png" alt="" loading="lazy" decoding="async">
+        <h3>أقرب مركز إسعاف</h3>
+      </div>
+      <p>كل دقيقة بتفرق، اعرف أقرب مركز بسرعة</p>
+      <button id="findNearest" class="click-mab">عرض على الخريطة</button>
+    </div>
+    <div class="nc-card">
+      <div class="nc-icon">
+        <img src="img/brain-svgrepo-com.png" alt="" loading="lazy" decoding="async">
+        <h3>مساعد الإسعاف الذكي</h3>
+      </div>
+      <p>مساعد ذكي يقدم إرشادات أولية ونصائح فورية.</p>
+      <a href="chat-ai-main/index.html" class="click-mab">ابدأ المحادثة</a>
+    </div>  
+    <div class="nc-card">
+      <div class="nc-icon">
+        <img src="img/phone-receiver-telephone-svgrepo-com.png" alt="" loading="lazy" decoding="async">
+        <h3>التواصل مع الإسعاف</h3>
+      </div>
+      <p>اتصل بالإسعاف مباشرة برقم 123.</p>
+      <a href="tel:123" class="click-mab">اتصال مباشر بالإسعاف</a>
+    </div>
+  </div>
+</section>
+<!--============================End map=======================-->
+
+<!--=======================slider=======================-->
+<section class="revision-section">
+  <div class="slider">
+    <div class="slide" style="background-image:url('img/Rectanglegggg.webp')">
+      <h2 class="revision-title">أخطاء شائعة لازم تعرفها</h2>
+      <div class="revision-card revision-top">
+        <p class="card-text" id="badge-false">الخطأ ✕</p>
+      </div>
+      <div class="revision-card revision-bottom">
+        <p class="card-text" id="badge-true">الصح ✓</p>
+      </div>
+    </div>
+    <div class="slide" style="background-image:url('img/Rectanglegggg.webp')">
+      <div class="revision-card revision-top">
+        <span class="badge wrong">الخطأ ✕</span>
+        <p class="card-text">وضع البُن على الجروح لوقف النزيف</p>
+      </div>
+      <div class="revision-card revision-bottom">
+        <span class="badge correct">الصح ✓</span>
+        <p class="card-text">ممكن يسبب عدوى ويصعّب تنظيف الجرح لو احتاج غرز. الأفضل تنظيف الجرح بشاش والضغط عليه</p>
+      </div>
+    </div>
+    <div class="slide" style="background-image:url('img/Rectanglegggg.webp')">
+      <div class="revision-card revision-top">
+        <span class="badge wrong">الخطأ ✕</span>
+        <p class="card-text">سحب جسم أو آلة مغروسة من داخل الجسم</p>
+      </div>
+      <div class="revision-card revision-bottom">
+        <span class="badge correct">الصح ✓</span>
+        <p class="card-text">تحريكه ممكن يعرّضه لنزيف خطير أو يفاقم الإصابة. الأفضل ماتسحبهوش، ولو خرج ماترجّعهوش، واطلب المختصين</p>
+      </div>
+    </div>
+    <div class="slide" style="background-image:url('img/Rectanglegggg.webp')">
+      <div class="revision-card revision-top">
+        <span class="badge wrong">الخطأ ✕</span>
+        <p class="card-text">تحريك شخص بعد حادث</p>
+      </div>
+      <div class="revision-card revision-bottom">
+        <span class="badge correct">الصح ✓</span>
+        <p class="card-text">ممكن يفاقم الإصابة أو الكسر. الأفضل عدم تحريكه وتثبيته لحين وصول المختصين</p>
+      </div>
+    </div>
+    <div class="slide" style="background-image:url('img/Rectanglegggg.webp')">
+      <div class="revision-card revision-top">
+        <span class="badge wrong">الخطأ ✕</span>
+        <p class="card-text">فرك العين لإزالة جسم غريب</p>
+      </div>
+      <div class="revision-card revision-bottom">
+        <span class="badge correct">الصح ✓</span>
+        <p class="card-text">ممكن يؤدي لضرر أكبر في العين. الأفضل غسلها بمياه نظيفة لمدة 15 دقيقة، ولو الألم مستمر روح للدكتور.</p>
+      </div>
+    </div>
+    <div class="slide" style="background-image:url('img/Rectanglegggg.webp')">
+      <div class="revision-card revision-top">
+        <span class="badge wrong">الخطأ ✕</span>
+        <p class="card-text">ربط مكان النزيف الشديد بقوة</p>
+      </div>
+      <div class="revision-card revision-bottom">
+        <span class="badge correct">الصح ✓</span>
+        <p class="card-text">ممكن يؤدي لتلف الأنسجة. الأفضل ماتلجأش للطريقة دي إلا كملاذ أخير في النزيف الشديد اللي مابيقفش بالضغط عليه</p>
+      </div>
+    </div>
+    <div class="slide" style="background-image:url('img/Rectanglegggg.webp')">
+      <div class="revision-card revision-top">
+        <span class="badge wrong">الخطأ ✕</span>
+        <p class="card-text">ربط مكان لدغة الثعبان</p>
+      </div>
+      <div class="revision-card revision-bottom">
+        <span class="badge correct">الصح ✓</span>
+        <p class="card-text">ممكن يسبب ضررًا شديدًا لتجمّع السم في مكان واحد. الأفضل تثبيت الجزء المصاب وطلب الإسعاف لحين إعطاء المصل المناسب</p>
+      </div>
+    </div>
+    <div class="slide" style="background-image:url('img/Rectanglegggg.webp')">
+      <div class="revision-card revision-top">
+        <span class="badge wrong">الخطأ ✕</span>
+        <p class="card-text">وضع معجون أسنان على الحروق</p>
+      </div>
+      <div class="revision-card revision-bottom">
+        <span class="badge correct">الصح ✓</span>
+        <p class="card-text">تبريد مكان الحرق بماء فاتر جارٍ لبضع دقائق ثم تغطيته بضمادة نظيفة</p>
+      </div>
+    </div>
+    <div class="slide" style="background-image:url('img/Rectanglegggg.webp')">
+      <div class="revision-card revision-top">
+        <span class="badge wrong">الخطأ ✕</span>
+        <p class="card-text">الإفراط في استخدام معطرات الجو والمنظفات داخل الغرف المغلقة</p>
+      </div>
+      <div class="revision-card revision-bottom">
+        <span class="badge correct">الصح ✓</span>
+        <p class="card-text">استخدام المعطرات والمنظفات بكميات معتدلة مع تهوية المكان جيدًا لتقليل استنشاق المواد الكيميائية</p>
+      </div>
+    </div>
+    <div class="slide" style="background-image:url('img/Rectanglegggg.webp')">
+      <div class="revision-card revision-top">
+        <span class="badge wrong">الخطأ ✕</span>
+        <p class="card-text">خلط الكلور مع الأمونيا أو أي منظف آخر (مثل بعض منظفات الدهون والارضيات)</p>
+      </div>
+      <div class="revision-card revision-bottom">
+        <span class="badge correct">الصح ✓</span>
+        <p class="card-text">عدم خلط الكلور مع أي مواد أخرى لأن ذلك قد ينتج غازات سامة خطيرة على الجهاز التنفسي</p>
+      </div>
+    </div>
+  </div>
+  <div class="slider-controls">
+    <button class="arrow prev">❮</button>
+    <button id="next1" class="arrow next">❮</button>
+  </div>
+</section>
+
+<!--==============================================-->
+<section class="testimonials wow animate__zoomIn animated__slow">
+  <div class="bg-circle"></div> 
+  <div class="container">
+    <div class="testimonials-box">
+      <div class="title">
+        <h2>آراء المستخدمين</h2>
+        <hr class="line">
+      </div>
+      <div class="content">
+        <div class="testimonial-text">
+          <p id="testimonialMessage">
+            الموقع ساعدني أفهم أتصرف إزاي في موقف طارئ بهدوء،
+            والمعلومات كانت واضحة وسهلة
+          </p>
+        </div>
+        <div class="curve"></div>
+        <div class="avatars">
+          <div class="avatar" data-index="1">
+            <span class="name">سعيد أحمد</span>
+            <img src="img/a_user01_avatar.png" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="avatar active" data-index="0">
+            <span class="name">أحمد كامل</span>
+            <img src="img/a_user03_avatar.png" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="avatar" data-index="2">
+            <span class="name">نوران محمد</span>
+            <img src="img/a_user02_avatar.png" alt="" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
+      <div class="arrows">
+        <button id="prev">❮</button>
+        <button id="next">❮</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sources">
+  <h1>تم إعداد المحتوى بناءً على مصادر طبية رسمية ومعتمدة</h1>
+  <div class="img-sources">
+    <img src="img/logo 1.png" alt="">
+    <img src="img/Screenshot 2026-01-29 025149 1.png" alt="" loading="lazy" decoding="async">
+    <img src="img/Emblem_of_the_ICRC.svg 1.png" alt="" loading="lazy" decoding="async">
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="contain">
+    <div class="foryou">
+      <h2>من أجلك</h2>
+      <div class="social">
+        <i class="fab fa-facebook-f"></i>
+        <i class="fab fa-twitter"></i>
+        <i class="fab fa-instagram"></i>
+        <i class="fab fa-google-plus-g"></i>
+      </div>
+    </div>
+    <div class="links">
+      <h3>الروابط السريعة</h3>
+      <ul>
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="emergency-main/emergency.html">الطوارئ</a></li>
+        <li><a href="Education/Education.html">تعلم</a></li>
+        <li><a href="chat-ai-main/index.html">المساعد الذكي</a></li>
+      </ul>
+    </div>
+    <div class="emergency">
+      <h3>أرقام الطوارئ</h3>
+      <p>الإسعاف: 123</p>
+      <p>الشرطة: 122</p>
+      <p>المطافي: 180</p>
+    </div>
+  </div>
+  <div class="copyright">
+    <p>© 2026 الصحة والسلامة</p>
+  </div>
+</footer>
+
+<script src="js/wow.min.js"></script>
+<script>
+  new WOW().init();
+</script>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="js/main.js"></script>
+<script src="js/map.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/topics.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app-common.js"></script>
+<script src="js/pwa.js"></script>
+</body>
+</html>

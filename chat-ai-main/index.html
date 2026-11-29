@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المساعد الذكي للإسعافات الأولية</title>
+    <link rel="stylesheet" href="../vendor/fa/css/all.min.css">
+    <link rel="stylesheet" href="chat.css">
+    <link rel="stylesheet" href="../fonts/cairo.css">
+    <link rel="stylesheet" href="../css/app.css">
+    <link rel="manifest" href="../manifest.webmanifest">
+    <meta name="theme-color" content="#650101">
+    <link rel="apple-touch-icon" href="../icons/icon-192.png">
+    <link rel="icon" type="image/png" href="../icons/icon-192.png">
+    <meta name="description" content="اسأل المساعد الذكي عن الإسعافات الأولية واحصل على خطوات سريعة وواضحة. معلومات توعوية ومش بديل للطبيب.">
+    <link rel="canonical" href="https://0gemy.github.io/first-aid-v2/chat-ai-main/index.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ar_EG">
+    <meta property="og:site_name" content="الصحة والسلامة">
+    <meta property="og:title" content="المساعد الذكي للإسعافات الأولية">
+    <meta property="og:description" content="اسأل المساعد الذكي عن الإسعافات الأولية واحصل على خطوات سريعة وواضحة. معلومات توعوية ومش بديل للطبيب.">
+    <meta property="og:url" content="https://0gemy.github.io/first-aid-v2/chat-ai-main/index.html">
+    <meta property="og:image" content="https://0gemy.github.io/first-aid-v2/img/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://0gemy.github.io/first-aid-v2/img/og.png">
+</head>
+<body>
+<div class="top">
+    <a href="../index.html"><img src="../img/IMG-20260308-WA0043 (1).svg" alt="الصحة والسلامة" loading="lazy" decoding="async"></a>
+    <span><a class="call-top" href="tel:123">📞 إسعاف 123</a></span>
+</div>
+<div class="card">
+    <div class="stars-icon"><img src="image/star.jpg" width="50" alt="" loading="lazy" decoding="async"></div>
+    <h1>مساعدك الذكي</h1>
+    <p class="subtitle">كيف يمكنني مساعدتك اليوم؟</p>
+    <p class="disclaimer">معلومات إسعافات أولية للتوعية فقط، مش بديل للطبيب. في الحالات الخطرة اتصل بـ 123 فورًا.</p>
+    <div class="input-box" id="input">
+        <img src="image/star2.jpg" width="40" alt="" loading="lazy" decoding="async">
+        <input type="text" class="ai-response-display" value="مرحبًا! اكتب حالتك أو اختار من الأزرار تحت." readonly>
+    </div>
+    <div class="chat-box" aria-live="polite"></div>
+    <div class="input-box" id="input2">
+        <input type="text" id="userQuestion" placeholder="اكتب سؤالك عن الإسعافات الأولية">
+        <span class="send-icon" onclick="sendMessage()" role="button" aria-label="إرسال"><i class="fa-regular fa-paper-plane"></i></span>
+    </div>
+    <div class="chips"></div>
+</div>
+<script src="kb.js"></script>
+<script src="chat.js"></script>
+<script src="../vendor/supabase.js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/topics.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/app-common.js"></script>
+<script src="../js/pwa.js"></script>
+</body>
+</html>

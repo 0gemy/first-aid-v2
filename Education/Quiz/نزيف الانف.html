@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار نزيف الانف | الصحة والسلامة</title>
+  <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="../../fonts/cairo.css">
+    <link rel="stylesheet" href="../../css/app.css">
+    <link rel="manifest" href="../../manifest.webmanifest">
+    <meta name="theme-color" content="#650101">
+    <link rel="apple-touch-icon" href="../../icons/icon-192.png">
+    <link rel="icon" type="image/png" href="../../icons/icon-192.png">
+    <meta name="description" content="اختبر معلوماتك في الإسعافات الأولية: نزيف الانف. احصل على شهادة عند النجاح.">
+    <link rel="canonical" href="https://0gemy.github.io/first-aid-v2/Education/Quiz/نزيف الانف.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ar_EG">
+    <meta property="og:site_name" content="الصحة والسلامة">
+    <meta property="og:title" content="اختبار نزيف الانف | الصحة والسلامة">
+    <meta property="og:description" content="اختبر معلوماتك في الإسعافات الأولية: نزيف الانف. احصل على شهادة عند النجاح.">
+    <meta property="og:url" content="https://0gemy.github.io/first-aid-v2/Education/Quiz/نزيف الانف.html">
+    <meta property="og:image" content="https://0gemy.github.io/first-aid-v2/img/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://0gemy.github.io/first-aid-v2/img/og.png">
+</head>
+<body>
+
+  <div class="quiz-wrapper">
+
+
+    <div class="quiz-panel">
+
+
+      <div class="quiz-header">
+        <span class="question-counter" id="questionCounter">1 / 10</span>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+      </div>
+
+
+      <div class="remaining-counter" id="remainingCounter"></div>
+
+
+      <h1 class="question-title" id="questionTitle"></h1>
+      <p class="question-subtitle" id="questionSubtitle"></p>
+
+
+      <div class="options-container" id="optionsContainer"></div>
+
+
+      <div class="feedback-box" id="feedbackBox"></div>
+
+
+      <div class="nav-buttons">
+        <button class="btn-continue" id="btnContinue">استمر</button>
+        <button class="btn-back" id="btnBack">الرجوع </button>
+      </div>
+
+    </div>
+
+
+    <div class="image-panel">
+      <div class="image-slider" id="imageSlider"></div>
+      <div class="image-overlay"></div>
+      <div class="dots-container" id="dotsContainer"></div>
+      <button class="back-site-btn" onclick="location.href='../Education.html'">← الرجوع للموقع</button>
+    </div>
+
+  </div>
+
+  <script>
+
+
+const images = [
+  "img/download.jpg",
+  "img/First Aid At Home.webp",
+  "img/Tu Paramédico Y Tu Personaje.jpg",
+];
+
+const questions = [
+  {
+    question: "ما المقصود بنزيف الأنف (الرعاف)؟",
+    subtitle: "قم باختيار الاجابه الصحيحه",
+    options: [
+      "خروج الدم من الأوعية الدموية داخل الأنف",
+      "كسر في الأنف",
+      "التهاب في الحلق",
+      "نزيف في اللثة"
+    ],
+    correct: 0,
+  },
+  {
+    question: "ما أول خطوة يجب القيام بها عند حدوث نزيف في الأنف؟",
+    subtitle: "قم باختيار الاجابه الصحيحه",
+    options: [
+      "الاستلقاء على الظهر",
+      "رفع الرأس للأعلى",
+      "الجلوس مع إمالة الرأس قليلًا للأمام",
+      "الجري"
+    ],
+    correct: 2,
+  },
+  {
+    question: "لماذا يجب إمالة الرأس للأمام أثناء نزيف الأنف؟",
+    subtitle: "قم باختيار الاجابه الصحيحه",
+    options: [
+      "لمنع دخول الدم إلى الحلق",
+      "لتقليل الألم",
+      "لزيادة التنفس",
+      "لتقليل التعرق"
+    ],
+    correct: 0,
+  },
+  {
+    question: "ماذا يجب فعله لإيقاف النزيف؟",
+    subtitle: "قم باختيار الاجابه الصحيحه",
+    options: [
+      "الضغط على الجزء اللين من الأنف",
+      "الضغط على عظمة الأنف",
+      "تدليك الأنف",
+      "غسل الأنف بالماء"
+    ],
+    correct: 0,
+  },
+  {
+    question: "كم من الوقت يجب الضغط على الأنف تقريبًا؟",
+    subtitle: "قم باختيار الاجابه الصحيحه",
+    options: [
+      "دقيقة واحدة",
+      "5 ثوانٍ",
+      "من 10 إلى 15 دقيقة",
+      "ساعة كاملة"
+    ],
+    correct: 2,
+  },
+  {
+    question: "أثناء الضغط على الأنف يجب أن يتنفس المصاب:",
+    subtitle: "قم باختيار الاجابه الصحيحه",
+    options: [
+      "من الأنف",
+      "من الفم",
+      "من الأذن",
+      "لا يتنفس"
+    ],
+    correct: 1,
+  },
+  {
+    question: "ماذا يجب تجنبه أثناء نزيف الأنف؟",
+    subtitle: "قم باختيار الاجابه الصحيحه",
+    options: [
+      "الجلوس",
+      "الضغط على الأنف",
+      "التنفس من الفم",
+      "إمالة الرأس للخلف"
+    ],
+    correct: 3,
+  },
+  {
+    question: "ماذا يمكن استخدامه للمساعدة في تقليل النزيف؟",
+    subtitle: "قم باختيار الاجابه الصحيحه",
+    options: [
+      "كمادات باردة",
+      "ماء ساخن",
+      "تدليك الأنف",
+      "عطر"
+    ],
+    correct: 0,
+  },
+  {
+    question: "ماذا يجب فعله إذا استمر النزيف لفترة طويلة؟",
+    subtitle: "قم باختيار الاجابه الصحيحه",
+    options: [
+      "تجاهله",
+      "طلب المساعدة الطبية",
+      "النوم",
+      "تناول طعام"
+    ],
+    correct: 1,
+  },
+  {
+    question: "الهدف من الإسعافات الأولية لنزيف الأنف هو:",
+    subtitle: "قم باختيار الاجابه الصحيحه",
+    options: [
+      "علاج الأنف نهائيًا",
+      "إيقاف النزيف وحماية المصاب",
+      "تقليل العطش",
+      "زيادة التنفس"
+    ],
+    correct: 1,
+  },
+];
+
+
+let currentQuestion = 0;
+let answered        = false;
+let currentImg      = 0;
+let score           = 0;
+
+
+const imageSlider      = document.getElementById("imageSlider");
+const dotsContainer    = document.getElementById("dotsContainer");
+const progressBar      = document.getElementById("progressBar");
+const questionCounter  = document.getElementById("questionCounter");
+const questionTitle    = document.getElementById("questionTitle");
+const questionSubtitle = document.getElementById("questionSubtitle");
+const optionsContainer = document.getElementById("optionsContainer");
+const feedbackBox      = document.getElementById("feedbackBox");
+const remainingCounter = document.getElementById("remainingCounter");
+const btnContinue      = document.getElementById("btnContinue");
+const btnBack          = document.getElementById("btnBack");
+
+
+
+function buildDots() {
+  dotsContainer.innerHTML = "";
+  images.forEach((_, i) => {
+    const dot = document.createElement("div");
+    dot.className = "dot" + (i === 0 ? " active" : "");
+    dotsContainer.appendChild(dot);
+  });
+}
+
+function updateImage() {
+
+  imageSlider.style.transition = "opacity 0.8s ease";
+  imageSlider.style.opacity = "0";
+  setTimeout(() => {
+    imageSlider.style.backgroundImage = `url('${images[currentImg]}')`;
+  
+    imageSlider.style.transition = "opacity 1s ease";
+    imageSlider.style.opacity = "1";
+    document.querySelectorAll(".dot").forEach((d, i) => {
+      d.classList.toggle("active", i === currentImg);
+    });
+  }, 800);
+}
+
+function startSlider() {
+  imageSlider.style.backgroundImage = `url('${images[0]}')`;
+  imageSlider.style.opacity = "1";
+  setInterval(() => {
+    currentImg = (currentImg + 1) % images.length;
+    updateImage();
+  }, 4000);
+}
+
+
+function updateProgress(forceComplete) {
+  const pct = forceComplete
+    ? 100
+    : Math.round((currentQuestion / questions.length) * 100);
+  progressBar.style.width = pct + "%";
+}
+
+
+
+function loadQuestion(index) {
+  const q = questions[index];
+  answered = false;
+
+
+  questionCounter.textContent = `${index + 1} / ${questions.length}`;
+  updateProgress();
+
+
+  questionTitle.textContent    = q.question;
+  questionSubtitle.textContent = q.subtitle;
+
+
+  feedbackBox.className   = "feedback-box";
+  feedbackBox.textContent = "";
+  remainingCounter.innerHTML = "";
+
+
+  btnContinue.style.display = "";
+
+
+  optionsContainer.innerHTML = "";
+  q.options.forEach((opt, i) => {
+    const btn         = document.createElement("button");
+    btn.className     = "option-btn";
+    btn.dataset.idx   = i;
+    btn.innerHTML     = `<span class="option-text">${opt}</span><span class="option-icon"></span>`;
+    btn.addEventListener("click", () => handleAnswer(i));
+    optionsContainer.appendChild(btn);
+  });
+}
+
+function handleAnswer(selectedIdx) {
+  if (answered) return;
+  answered = true;
+
+  const q       = questions[currentQuestion];
+  const buttons = optionsContainer.querySelectorAll(".option-btn");
+
+  if (selectedIdx === q.correct) score++;
+
+  buttons.forEach((btn, i) => {
+    btn.disabled   = true;
+    const icon     = btn.querySelector(".option-icon");
+
+    if (i === q.correct) {
+      btn.classList.add("correct");
+      icon.textContent = "✔";
+      icon.className   = "option-icon ok";
+    } else if (i === selectedIdx) {
+      btn.classList.add("wrong");
+      icon.textContent = "✖";
+      icon.className   = "option-icon bad";
+    } else {
+      btn.classList.add("dimmed");
+    }
+  });
+
+
+  const remaining = questions.length - (currentQuestion + 1);
+
+
+  if (remaining > 0) {
+    remainingCounter.innerHTML = `
+      <span class="rc-icon">📋</span>
+      تبقى <strong>${remaining}</strong> سؤال من أصل <strong>${questions.length}</strong>
+    `;
+    remainingCounter.className = "remaining-counter show";
+  } else {
+    remainingCounter.innerHTML = `<span class="rc-icon">🎯</span> هذا هو السؤال الأخير!`;
+    remainingCounter.className = "remaining-counter show last";
+  }
+
+  if (selectedIdx === q.correct) {
+    feedbackBox.innerHTML = `✔ إجابة صحيحة! أحسنت 🎉`;
+    feedbackBox.className = "feedback-box show success";
+  } else {
+    feedbackBox.innerHTML = `✖ إجابة خاطئة — الإجابة الصحيحة هي: <strong>${q.options[q.correct]}</strong>`;
+    feedbackBox.className = "feedback-box show error";
+  }
+}
+
+
+
+function showEndScreen() {
+  try {
+    var __t = window.FA_topicByQuizFile && FA_topicByQuizFile(location.pathname);
+    if (__t && window.FA) {
+      FA.saveQuiz(__t.slug, score, questions.length);
+      setTimeout(function () {
+        var es = document.querySelector(".end-screen"); if (!es) return;
+        var note = document.createElement("div"); note.style.cssText = "margin-top:14px;text-align:center;font-weight:700";
+        if (FA.passed(__t.slug)) note.innerHTML = '<a class="fa-cert-btn" href="../../certificate.html?t=' + __t.slug + '">🎓 احصل على شهادتك</a>';
+        else note.textContent = "محتاج " + FA_CONFIG.PASS_PERCENT + "% على الأقل علشان تاخد الشهادة، جرّب تاني!";
+        if (!FA.user) { var l = document.createElement("div"); l.style.cssText = "margin-top:8px;font-size:14px;font-weight:600"; l.innerHTML = 'سجّل دخولك علشان نتيجتك تتحفظ على حسابك: <a href="../../login-page-main/login.html">تسجيل دخول</a>'; note.appendChild(l); }
+        es.appendChild(note);
+      }, 60);
+    }
+  } catch (e) { console.warn(e); }
+  updateProgress(true);
+
+  const total = questions.length;
+  const pct   = Math.round((score / total) * 100);
+  const emoji = pct >= 80 ? "🏆" : pct >= 50 ? "👍" : "📚";
+  const msg   = pct >= 80 ? "ممتاز! أنت ملم بموضوع نزيف الأنف"
+              : pct >= 50 ? "جيد! يمكنك المراجعة لتحسين نتيجتك"
+              : "تحتاج لمراجعة الموضوع أكثر";
+
+  questionCounter.textContent  = `${total} / ${total}`;
+  questionTitle.textContent    = "انتهى الاختبار!";
+  questionSubtitle.textContent = "إليك نتيجتك النهائية";
+  feedbackBox.className        = "feedback-box";
+  feedbackBox.textContent      = "";
+  remainingCounter.innerHTML   = "";
+  remainingCounter.className   = "remaining-counter";
+  btnContinue.style.display    = "none";
+
+  optionsContainer.innerHTML = `
+    <div class="end-screen">
+      <div class="end-emoji">${emoji}</div>
+      <div class="end-score">${score} / ${total}</div>
+      <div class="end-pct">${pct}%</div>
+      <p class="end-msg">${msg}</p>
+      <button class="btn-restart" onclick="restartQuiz()">🔄 إعادة الاختبار</button>
+    </div>
+  `;
+}
+
+function restartQuiz() {
+  currentQuestion = 0;
+  score           = 0;
+  loadQuestion(0);
+}
+
+
+
+btnContinue.addEventListener("click", () => {
+  if (!answered) {
+    feedbackBox.innerHTML = "⚠️ الرجاء اختيار إجابة أولاً !";
+    feedbackBox.className = "feedback-box show warning";
+    optionsContainer.classList.add("shake");
+    setTimeout(() => optionsContainer.classList.remove("shake"), 500);
+    return;
+  }
+  if (currentQuestion < questions.length - 1) {
+    currentQuestion++;
+    loadQuestion(currentQuestion);
+  } else {
+    showEndScreen();
+  }
+});
+
+btnBack.addEventListener("click", () => {
+  if (currentQuestion > 0) {
+    currentQuestion--;
+    loadQuestion(currentQuestion);
+  }
+});
+
+
+buildDots();
+startSlider();
+loadQuestion(0);
+  </script>
+<script src="../../vendor/supabase.js"></script>
+<script src="../../js/config.js"></script>
+<script src="../../js/topics.js"></script>
+<script src="../../js/auth.js"></script>
+<script src="../../js/app-common.js"></script>
+<script src="../../js/pwa.js"></script>
+</body>
+</html>

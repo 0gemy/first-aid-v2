@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="../img/IMG-20260308-WA0043 (1).svg">
+    <link href="../vendor/fa/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="emergency.css">
+    <title>الطوارئ | نصائح الإسعافات الأولية السريعة</title>
+    <link rel="stylesheet" href="../fonts/cairo.css">
+    <link rel="stylesheet" href="../css/app.css">
+    <link rel="manifest" href="../manifest.webmanifest">
+    <meta name="theme-color" content="#650101">
+    <link rel="apple-touch-icon" href="../icons/icon-192.png">
+    <link rel="icon" type="image/png" href="../icons/icon-192.png">
+    <meta name="description" content="خطوات سريعة للتعامل مع الحروق والنزيف والكسور والاختناق قبل وصول الإسعاف، وأرقام الطوارئ في مصر.">
+    <link rel="canonical" href="https://0gemy.github.io/first-aid-v2/emergency-main/emergency.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ar_EG">
+    <meta property="og:site_name" content="الصحة والسلامة">
+    <meta property="og:title" content="الطوارئ | نصائح الإسعافات الأولية السريعة">
+    <meta property="og:description" content="خطوات سريعة للتعامل مع الحروق والنزيف والكسور والاختناق قبل وصول الإسعاف، وأرقام الطوارئ في مصر.">
+    <meta property="og:url" content="https://0gemy.github.io/first-aid-v2/emergency-main/emergency.html">
+    <meta property="og:image" content="https://0gemy.github.io/first-aid-v2/img/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://0gemy.github.io/first-aid-v2/img/og.png">
+</head>
+
+<body>
+ <nav class="navbar">
+
+    <!-- RIGHT: Logo -->
+    <div class="nav-right">
+      <a href="../index.html"><img src="../img/IMG-20260308-WA0043 (1).svg" alt="logo" class="logo-img"></a>
+      <a href="../index.html" class="logo-text">الصحة والسلامة</a>
+    </div>
+
+    <!-- CENTER: Links + search (desktop) -->
+    <div class="nav-center" id="navMenu">
+        <div class="close-btn" onclick="toggleMenu()">✕</div>
+        <a href="../index.html">الرئيسية</a>
+        <a href="emergency.html">طوارئ</a>
+        <a href="../Education/Education.html">تعلم</a>
+        <a href="../chat-ai-main/index.html">مساعد ذكي</a>
+        
+        <!-- Search box - desktop only -->
+        <div class="search-box desktop-search">
+            <input type="text" id="searchInput" class="search-normal" placeholder="بحث">
+            <i class="fa-solid fa-magnifying-glass" onclick="searchSection()"></i>
+        </div>
+        <!-- Auth buttons inside sidebar - mobile only -->
+        <div class="sidebar-auth">
+            <a href="../login-page-main/login.html" class="btn-login">تسجيل دخول</a>
+            <a href="../login-page-main/signup.html" class="btn-register">إنشاء حساب</a>
+        </div>
+    </div>
+
+    <!-- LEFT: Auth buttons (desktop) + search icon (mobile) + hamburger -->
+    <div class="nav-left">
+        <a href="../login-page-main/login.html" class="btn-login desktop-auth">تسجيل دخول</a>
+        <a href="../login-page-main/signup.html" class="btn-register desktop-auth">إنشاء حساب</a>
+        <!-- Search icon - mobile only, next to logo area -->
+        <button class="search-icon-btn" onclick="toggleMobileSearch()" aria-label="بحث">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+        <div class="menu-icon" onclick="toggleMenu()">☰</div>
+    </div>
+
+ </nav>
+
+ <!-- Overlay -->
+ <div class="overlay" onclick="toggleMenu()"></div>
+
+ <!-- Mobile search bar (drops below navbar) -->
+ <div class="mobile-search-bar" id="mobileSearchBar">
+   <input type="text" id="mobileSearchInput" placeholder="ابحث عن حالة طوارئ..." />
+   <button onclick="runMobileSearch()"><i class="fa-solid fa-magnifying-glass"></i></button>
+ </div>
+
+    <section class="hero">
+      <div class="main">
+        <h1> ثواني بتفرق...خليك مستعد</h1>
+        <div class="box">
+            <p>في لحظات الخطر التصرف السريع ممكن ينقذ حياة<br>
+            مهم تعرف ازاي تتعامل مع الحالات الطارئه لحد ما توصل المساعدة الطيبه
+        </p>
+        </div>
+      </div>
+    </section>
+    <section class="counter">
+        <div class="number">
+            <div class="num1" data-target="60">0%</div>
+            <p>حالات تعتمد <br>  علي سرعة التدخل </p>
+        </div>
+          <div class="number">
+            <div class="num1" data-target="123">123</div>
+            <p>رقم الإسعاف في<br> حالات الطوارئ</p>
+        </div>
+          <div class="number">
+            <div class="num1" data-target="70">0%</div>
+         <p>من الاصابات يمكن <br>  إسعافها مبدئيا </p>
+        </div>
+    </section>
+    <section class="burn" id="burns">
+      <div class="container">
+    <div class="burn-text">
+      <h2>طوارئ الحروق </h2>
+      <p>لتعامل السريع والهادئ مع الحروق يقلل 
+        <br>
+من خطورتها ويحمي المصاب </p>
+  <h4>اتبع هذه <span class="light">الخطوات بسرعه</span></h4>
+  <ul>
+        <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 13L10 16L17 9M11 20L14 23L21 16" stroke="#4a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>أبعد المصاب عن مصدر الحرارة </li>
+        <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 13L10 16L17 9M11 20L14 23L21 16" stroke="#4a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>برد مكان الحرق بمياه جارية فاترة لمدة 10-20 دقيقة </li>
+        <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 13L10 16L17 9M11 20L14 23L21 16" stroke="#4a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>أزل أي إكسسوارات أو ملابس ضيقة حول الحرق </li>
+        <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 13L10 16L17 9M11 20L14 23L21 16" stroke="#4a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>غطِّ الحرق بشاش طبي نظيف  </li>
+      </ul>
+    </div>
+<div class="images">
+     <img src="./image/image2.jpg" class="ima1" loading="lazy" decoding="async">
+      <img src="./image/image3.webp " class="ima2" loading="lazy" decoding="async">
+    </div>
+  </div>
+</section>
+ <section class="suffocation">
+      <div class="container">
+        <div class="images">
+     <img src="./image/image4.jpg" class="ima3" loading="lazy" decoding="async">
+      <img src="./image/image6.jpg " class="ima4" loading="lazy" decoding="async">
+    </div>
+    <div class="burn-text" id="choking">
+      <h2>الإختناق </h2>
+      <p>يحدث عند إنسداد مجرى التنفس بجسم غريب </p>
+   <h4>اتبع هذه <span class="light">الخطوات بسرعه</span></h4>
+  <ul>
+        <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 13L10 16L17 9M11 20L14 23L21 16" stroke="#4a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>اطلب من المصاب يرفع يده </li>
+        <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 13L10 16L17 9M11 20L14 23L21 16" stroke="#4a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>تأكد إن مجري التنفس مفتوح </li>
+        <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 13L10 16L17 9M11 20L14 23L21 16" stroke="#4a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>لا تحاول تدخل إيدك في الفم </li>
+        <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 13L10 16L17 9M11 20L14 23L21 16" stroke="#4a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>لو فقد الوعي ,إبدأ الإنعاش القلبي الرئوى </li>
+      </ul>
+    </div>
+      </div>
+</section>
+<section class="burn" id="heart">
+      <div class="container">
+    <div class="burn-text">
+      <h2>السكتة القلبية </h2>
+      <p> تحدث عند توقف القلب عن ضخ الدم <br>,وهي حالة طوارئ تستدعي التدخل الفوري</p>
+  <h4>اتبع هذه <span class="light">الخطوات بسرعه</span></h4>
+  <ul>
+        <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 13L10 16L17 9M11 20L14 23L21 16" stroke="#4a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>تأكد أن المصاب غير واعي ولا يتنفس </li>
+        <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 13L10 16L17 9M11 20L14 23L21 16" stroke="#4a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>إبدأ الإنعاش القلبي الرئوي (ضغطات علي الصدر)</li>
+        <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 13L10 16L17 9M11 20L14 23L21 16" stroke="#4a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>إستخدام جهاز الصدمات القلبية إن وجد </li>
+        <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 13L10 16L17 9M11 20L14 23L21 16" stroke="#4a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>إستمر حتي وصول المساعدة  </li>
+      </ul>
+    </div>
+<div class="images">
+     <img src="./image/image5.webp" class="ima1" loading="lazy" decoding="async">
+      <img src="./image/image7.webp " class="ima2" loading="lazy" decoding="async">
+    </div>
+  </div>
+</section>
+<section class="suffocation">
+      <div class="container">
+        <div class="images">
+     <img src="./image/bleed1.jpg" class="ima3" loading="lazy" decoding="async">
+      <img src="./image/bleed2.jpg " class="ima4" loading="lazy" decoding="async">
+    </div>
+     <div class="burn-text" id="bleeding">
+      <h2>النزيف</h2>
+      <p>يحدث عند فقدان الدم نتيجة جرح او اصابة</p>
+   <h4>اتبع هذه <span class="light">الخطوات بسرعه</span></h4>
+  <ul>
+        <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 13L10 16L17 9M11 20L14 23L21 16" stroke="#4a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>اضغط مباشرا علي الجرح بقطعة قماش نظيفة </li>
+        <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 13L10 16L17 9M11 20L14 23L21 16" stroke="#4a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>ارفع الجزء المصاب ان امكن</li>
+        <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 13L10 16L17 9M11 20L14 23L21 16" stroke="#4a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>لا تزيل الجسم الغريب اذا كان داخل الجرح</li>
+        <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 13L10 16L17 9M11 20L14 23L21 16" stroke="#4a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>اربط الضمادة باحكام</li>
+      </ul>
+    </div>
+      </div>
+</section>
+<section class="burn">
+      <div class="container">
+    <div class="burn-text" id="piosin">
+      <h2>التسمم</h2>
+      <p> يحدث عند ابتلاع ماده ضاره او استنشاقها</p>
+  <h4>اتبع هذه <span class="light">الخطوات بسرعه</span></h4>
+  <ul>
+        <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 13L10 16L17 9M11 20L14 23L21 16" stroke="#4a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>تاكد من وعي المصاب وتنفسه</li>
+        <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 13L10 16L17 9M11 20L14 23L21 16" stroke="#4a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>لاتجبره علي القىء</li>
+        <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 13L10 16L17 9M11 20L14 23L21 16" stroke="#4a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>ابعده عن اي ماده سامه من حوله </li>
+        <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 13L10 16L17 9M11 20L14 23L21 16" stroke="#4a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>احتفظ بعبوه الماده ان وجدت </li>
+      </ul>
+    </div>
+<div class="images">
+     <img src="./image/piosin 1.jpg" class="ima1" loading="lazy" decoding="async">
+      <img src="./image/piosin2.jpg " class="ima2" loading="lazy" decoding="async">
+    </div>
+  </div>
+</section>
+<section class="suffocation">
+      <div class="container">
+        <div class="images">
+     <img src="./image/break1.jpg" class="ima3" loading="lazy" decoding="async">
+      <img src="./image/break2.jpg " class="ima4" loading="lazy" decoding="async">
+    </div>
+     <div class="burn-text" id="fractures">
+      <h2>الكسور </h2>
+      <p>يحدث عند تعرض العظام لصدمة قوية او سقوط مفاجئ</p>
+   <h4>اتبع هذه <span class="light">الخطوات بسرعه</span></h4>
+  <ul>
+        <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 13L10 16L17 9M11 20L14 23L21 16" stroke="#4a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>ثبت الجزء المصاب ولا تحركه</li>
+        <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 13L10 16L17 9M11 20L14 23L21 16" stroke="#4a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>لا تحاول اعادة العظام لمكانه</li>
+        <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 13L10 16L17 9M11 20L14 23L21 16" stroke="#4a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>ضع كمادات باردة لتقليل التورم</li>
+        <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 13L10 16L17 9M11 20L14 23L21 16" stroke="#4a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>ارفع الجزء المصاب ان امكن</li>
+      </ul>
+    </div>
+      </div>
+</section>
+<section class="burn">
+      <div class="container">
+    <div class="burn-text" id="amputation">
+      <h2>البتر</h2>
+      <p> يحدث عند انفصال جزء من الجسم نتيجة حادث خطير </p>
+  <h4>اتبع هذه <span class="light">الخطوات بسرعه</span></h4>
+  <ul>
+        <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 13L10 16L17 9M11 20L14 23L21 16" stroke="#4a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>اوقف النزيف بالضغط المباشر</li>
+        <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 13L10 16L17 9M11 20L14 23L21 16" stroke="#4a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>لف الجزء المبتور بقطعة شاش نظيفة</li>
+        <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 13L10 16L17 9M11 20L14 23L21 16" stroke="#4a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>ضع الجزء في كيس نظيف محكم الغلق</li>
+        <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 13L10 16L17 9M11 20L14 23L21 16" stroke="#4a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>ضع الكيس داخل كيس اخر به ثلج (بدون ملامسة مباشرة)</li>
+      </ul>
+    </div>
+<div class="images">
+     <img src="./image/amputation1.jpg" class="ima1" loading="lazy" decoding="async">
+      <img src="./image/amputation2.jpg" class="ima2" loading="lazy" decoding="async">
+    </div>
+  </div>
+</section>
+    <div class="notwait">
+      <h4> الطوارئ <span class="light">لاتنتظر </span></h4>
+      <p>كل ثانية قيمة وقت الطوارئ المعرفة الصحيحة قد <br> تنقذ حياة قبل وصول الإسعاف </p>
+      <video class="my-video" controls>
+        <source src="v14.mp4" type="video/mp4">
+      </video>
+    </div>
+   
+    <footer class="footer">
+      <div class="contain">
+        <div class="foryou">
+          <h2>من أجلك</h2>
+          <div class="social">
+          <i class="fab fa-facebook-f"></i>
+          <i class="fab fa-twitter"></i>
+          <i class="fab fa-instagram"></i>
+          <i class="fab fa-google-plus-g"></i>
+          </div>
+        </div>
+      <div class="links">
+        <h3>الروابط السريعة </h3>
+        <ul>
+        <li><a href="../index.html">الرئيسية</a></li>
+        <li><a href="emergency.html">الطوارئ</a></li>
+        <li><a href="../Education/Education.html">نصائح</a></li>
+        </ul>
+      </div>
+       <div class="emergency">
+        <h3>أرقام الطوارئ</h3>
+         <p>الإسعاف: 123</p>
+         <p>الشرطة: 122</p>
+         <p>المطافي: 180</p>
+        </div>
+      </div>
+       <div class="copyright">
+        <p>© 2026 منقذك</p>
+       </div>
+    </footer>
+
+<script src="../vendor/supabase.js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/topics.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/app-common.js"></script>
+<script src="../js/pwa.js"></script>
+</body>
+<script src="emergency.js"></script>
+</html>
